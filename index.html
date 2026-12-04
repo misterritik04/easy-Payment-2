@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Easy Pay" />
-  <title>Easy Pay by Hrithik — Dynamic UPI Billing</title>
+  <title>Easy Pay by Ritik — Dynamic UPI Billing</title>
 
   <!-- Custom Favicon & PWA App Icon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230F233C'/%3E%3Cstop offset='100%25' stop-color='%231E3A5F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='44' fill='url(%23g)'/%3E%3Cpath d='M52 52h88v24H78v16h50v22H78v18h64v24H52V52z' fill='%2323D3AC'/%3E%3Ccircle cx='144' cy='52' r='12' fill='%23FFFFFF'/%3E%3C/svg%3E" />
@@ -72,7 +72,7 @@
           <div class="flex items-center gap-1.5">
             <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-white truncate">Easy Pay</span>
             <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-[#23D3AC]/20 text-[#23D3AC] border border-[#23D3AC]/30 shrink-0">
-              by Hrithik
+              by Ritik
             </span>
           </div>
           <div class="text-[11px] text-slate-400 flex items-center gap-1.5 truncate">
@@ -562,14 +562,14 @@
   <!-- APPLICATION SCRIPT -->
   <script>
     (function () {
-      const STORAGE_KEY = 'easypay_hrithik_v1';
+      const STORAGE_KEY = 'easypay_ritik_v1';
 
       // Default Persistent State
       const defaultState = {
         upiId: 'Misterritik@fam',
         merchantName: 'Easy Pay Merchant',
         maskUpi: true,
-        adminPin: '1234',
+        adminPin: '8809',
         voiceEnabled: true,
         planExpiry: Date.now() + 30 * 24 * 60 * 60 * 1000,
         usedUtrs: [],
@@ -582,7 +582,7 @@
       let calcString = '0';
       let activeQrAmount = 0;
       let activeQrNote = '';
-      let selectedPlanMonths = 1; // 1 => ₹300, 3 => ₹700
+      let selectedPlanMonths = 1; // 1 => ₹300, 3 => ₹800
 
       function loadState() {
         try {
@@ -1048,7 +1048,7 @@
       });
 
       // ===================================================================
-      // SUBSCRIPTION GATEWAY (₹300 / 1 MO & ₹700 / 3 MO + 12-DIGIT UTR)
+      // SUBSCRIPTION GATEWAY (₹299 / 1 MO & ₹799 / 3 MO + 12-DIGIT UTR)
       // ===================================================================
       function renderSubscriptionQr() {
         const amount = selectedPlanMonths === 1 ? 300 : 700;
