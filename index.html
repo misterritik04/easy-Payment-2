@@ -1,1136 +1,1462 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0F233C" />
-  <meta name="description" content="Easy Pay by Ritik — Instant Dynamic UPI Billing & Verified Payment Tracker by The Ritik Vision." />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Easy Pay" />
-  <title>Easy Pay by Ritik — Dynamic UPI Billing</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#0F233C" />
+<meta name="description" content="Easy Pay by Ritik — Instant Dynamic UPI Billing & Verified Payment Tracker by The Ritik Vision." />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Easy Pay" />
+<title>Easy Pay by Ritik — Dynamic UPI Billing</title>
 
-  <!-- Custom Favicon & PWA App Icon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230F233C'/%3E%3Cstop offset='100%25' stop-color='%231E3A5F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='44' fill='url(%23g)'/%3E%3Cpath d='M52 52h88v24H78v16h50v22H78v18h64v24H52V52z' fill='%2323D3AC'/%3E%3Ccircle cx='144' cy='52' r='12' fill='%23FFFFFF'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%230F233C'/%3E%3Cpath d='M52 52h88v24H78v16h50v22H78v18h64v24H52V52z' fill='%2323D3AC'/%3E%3C/svg%3E" />
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Easy%20Pay%20by%20Hrithik%22%2C%22short_name%22%3A%22Easy%20Pay%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230F233C%22%2C%22theme_color%22%3A%22%230F233C%22%7D" />
+<!-- Custom Favicon & PWA App Icon -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230F233C'/%3E%3Cstop offset='100%25' stop-color='%231E3A5F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='44' fill='url(%23g)'/%3E%3Cpath d='M52 52h88v24H78v16h50v22H78v18h64v24H52V52z' fill='%2323D3AC'/%3E%3Ccircle cx='144' cy='52' r='12' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%230F233C'/%3E%3Cpath d='M52 52h88v24H78v16h50v22H78v18h64v24H52V52z' fill='%2323D3AC'/%3E%3C/svg%3E" />
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Easy%20Pay%20by%20Ritik%22%2C%22short_name%22%3A%22Easy%20Pay%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230F233C%22%2C%22theme_color%22%3A%22%230F233C%22%7D" />
 
-  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+<!-- Google Fonts: Plus Jakarta Sans & Inter -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- QRious Library for Instant Crisp Dynamic QR Codes -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- QRious Library for Instant Crisp Dynamic QR Codes -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
 
-  <style>
-    html {
-      scroll-behavior: smooth;
-    }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #EEF2F6;
-      color: #0F233C;
-      -webkit-tap-highlight-color: transparent;
-    }
-    h1, h2, h3, .font-display {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-    .keypad-btn {
-      transition: transform 0.08s ease, background-color 0.15s ease;
-      user-select: none;
-    }
-    .keypad-btn:active {
-      transform: scale(0.95);
-    }
-    .mint-glow {
-      box-shadow: 0 10px 24px -6px rgba(35, 211, 172, 0.45);
-    }
-    .card-shadow {
-      box-shadow: 0 18px 40px -15px rgba(15, 35, 60, 0.12);
-    }
-  </style>
+<style>
+html {
+scroll-behavior: smooth;
+}
+body {
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+background-color: #EEF2F6;
+color: #0F233C;
+-webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3, .font-display {
+font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.keypad-btn {
+transition: transform 0.08s ease, background-color 0.15s ease;
+user-select: none;
+}
+.keypad-btn:active {
+transform: scale(0.95);
+}
+.mint-glow {
+box-shadow: 0 10px 24px -6px rgba(35, 211, 172, 0.45);
+}
+.card-shadow {
+box-shadow: 0 18px 40px -15px rgba(15, 35, 60, 0.12);
+}
+@keyframes popIn {
+0% { transform: scale(0.5); opacity: 0; }
+70% { transform: scale(1.08); opacity: 1; }
+100% { transform: scale(1); opacity: 1; }
+}
+.animate-pop-in {
+animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+</style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- TOP NAVIGATION BAR -->
-  <header class="sticky top-0 z-30 bg-[#0F233C] text-white border-b border-white/10 shadow-md">
-    <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
-      <!-- Brand Identity & Custom SVG Logo -->
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#23D3AC] to-[#11998E] p-0.5 shadow-md shrink-0">
-          <div class="w-full h-full bg-[#0F233C] rounded-[10px] flex items-center justify-center relative">
-            <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none">
-              <path d="M7 7H24V11.5H12V14H21.5V18H12V20.5H24.5V25H7V7Z" fill="#23D3AC"/>
-              <circle cx="25" cy="7" r="2.5" fill="#FFFFFF"/>
-            </svg>
-          </div>
-        </div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-1.5">
-            <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-white truncate">Easy Pay</span>
-            <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-[#23D3AC]/20 text-[#23D3AC] border border-[#23D3AC]/30 shrink-0">
-              by Ritik
-            </span>
-          </div>
-          <div class="text-[11px] text-slate-400 flex items-center gap-1.5 truncate">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#23D3AC] shrink-0"></span>
-            <span id="navUpiMask" class="truncate">••••••@fam</span>
-            <span class="text-slate-600">•</span>
-            <span id="navPlanBadge" class="text-emerald-300 font-medium">30d Active</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Quick Action Controls -->
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <a
-          href="#historySection"
-          class="px-2.5 py-1.5 text-xs font-semibold text-slate-200 bg-white/10 hover:bg-white/15 rounded-lg transition-colors flex items-center gap-1"
-          title="Jump to Verified Payment History"
-        >
-          <span>History</span>
-          <span id="navPaidCount" class="px-1.5 py-0.2 bg-[#23D3AC] text-[#0F233C] font-bold rounded-full text-[10px]">0</span>
-        </a>
-
-        <button
-          id="voiceToggleBtn"
-          type="button"
-          class="px-2.5 py-1.5 text-xs font-semibold text-slate-200 bg-white/10 hover:bg-white/15 rounded-lg transition-colors"
-          title="Toggle Voice Confirmation"
-        >
-          <span id="voiceIcon">🔊</span>
-        </button>
-
-        <button
-          id="openPlansBtn"
-          type="button"
-          class="px-2.5 py-1.5 text-xs font-semibold text-[#0F233C] bg-[#23D3AC] hover:bg-[#1ec29e] rounded-lg transition-colors font-display"
-        >
-          Plans
-        </button>
-
-        <button
-          id="adminLockBtn"
-          type="button"
-          class="px-2.5 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg transition-colors flex items-center gap-1"
-          title="Owner Admin Lock"
-        >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-          </svg>
-          <span class="hidden sm:inline">Owner</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- MAIN CONTENT CONTAINER -->
-  <main class="flex-1 max-w-3xl w-full mx-auto px-4 pt-5 pb-12 space-y-6">
-
-    <!-- OWNER ADMIN SETTINGS PANEL (Hidden & Locked by Password) -->
-    <section id="adminPanel" class="hidden bg-white rounded-3xl p-5 sm:p-6 border-2 border-[#23D3AC] card-shadow">
-      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
-        <div class="flex items-center gap-2">
-          <span class="px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 rounded-full">Unlocked</span>
-          <h2 class="text-base font-bold text-[#0F233C]">Owner Merchant &amp; Security Settings</h2>
-        </div>
-        <button id="lockAdminNowBtn" type="button" class="px-3 py-1.5 text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-xl transition-colors">
-          🔒 Lock Profile Now
-        </button>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-        <div>
-          <label for="merchantUpiInput" class="block text-xs font-semibold text-slate-600 mb-1">Receiving UPI ID (VPA)</label>
-          <input
-            id="merchantUpiInput"
-            type="text"
-            placeholder="yourname@upi"
-            class="w-full px-3.5 py-2.5 text-sm font-medium border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#23D3AC]"
-          />
-        </div>
-        <div>
-          <label for="merchantNameInput" class="block text-xs font-semibold text-slate-600 mb-1">Business / Shop Display Name</label>
-          <input
-            id="merchantNameInput"
-            type="text"
-            placeholder="Easy Pay Merchant"
-            class="w-full px-3.5 py-2.5 text-sm font-medium border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#23D3AC]"
-          />
-        </div>
-      </div>
-
-      <div class="flex items-center justify-between p-3.5 bg-slate-50 rounded-2xl border border-slate-200/80 mb-4">
-        <div>
-          <div class="text-xs font-bold text-[#0F233C]">Mask UPI ID on Public Screen</div>
-          <div class="text-[11px] text-slate-500">Shows ••••••@fam so customers cannot copy or tamper with your VPA.</div>
-        </div>
-        <label class="relative inline-flex items-center cursor-pointer">
-          <input id="maskUpiCheckbox" type="checkbox" checked class="sr-only peer" />
-          <div class="w-11 h-6 bg-slate-300 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#23D3AC]"></div>
-        </label>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-        <button id="downloadStandaloneBtn" type="button" class="px-4 py-2 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors">
-          ⬇ Download Website HTML
-        </button>
-        <button id="saveMerchantBtn" type="button" class="px-5 py-2.5 text-sm font-bold text-[#0F233C] bg-[#23D3AC] hover:bg-[#1ec29e] rounded-xl transition-colors">
-          Save &amp; Auto-Lock
-        </button>
-      </div>
-
-      <div class="pt-4 border-t border-slate-100">
-        <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">Change Owner PIN / Password</div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <input id="oldPinInput" type="password" placeholder="Current PIN" class="px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#23D3AC]" />
-          <input id="newPinInput" type="password" placeholder="New PIN (min 4 chars)" class="px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#23D3AC]" />
-          <button id="updatePinBtn" type="button" class="px-4 py-2 text-xs font-bold text-white bg-[#0F233C] hover:bg-slate-800 rounded-xl transition-colors">
-            Update PIN
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 1. PRIMARY ABOVE-THE-FOLD CARD: AMOUNT KEYPAD & QR GENERATOR -->
-    <section class="bg-white rounded-[28px] overflow-hidden card-shadow border border-slate-200/70">
-      <!-- Deep Navy Amount Display Header -->
-      <div class="bg-gradient-to-br from-[#0F233C] via-[#132C4A] to-[#1A3B63] text-white p-6 pb-7 relative">
-        <div class="flex items-center justify-between gap-2 mb-4">
-          <div class="flex items-center gap-2">
-            <span id="displayMerchantName" class="text-xs font-semibold uppercase tracking-wider text-slate-300">Easy Pay Merchant</span>
-            <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-white/10 text-[#23D3AC]">VERIFIED VPA</span>
-          </div>
-
-          <!-- Mode Pill Toggle -->
-          <div class="inline-flex bg-black/25 p-1 rounded-xl border border-white/10">
-            <button
-              id="tabFixedMode"
-              type="button"
-              class="px-3 py-1 text-xs font-bold rounded-lg bg-[#23D3AC] text-[#0F233C] transition-all"
-            >
-              Fixed ₹
-            </button>
-            <button
-              id="tabOpenMode"
-              type="button"
-              class="px-3 py-1 text-xs font-bold rounded-lg text-slate-300 hover:text-white transition-all"
-            >
-              Open QR
-            </button>
-          </div>
-        </div>
-
-        <!-- Amount Readout -->
-        <div id="fixedAmountDisplayWrap" class="text-center py-2">
-          <div class="text-[11px] uppercase tracking-widest text-slate-400 font-semibold mb-1">Enter Customer Billing Amount</div>
-          <div class="flex items-center justify-center gap-1">
-            <span class="text-3xl sm:text-4xl font-bold text-[#23D3AC]">₹</span>
-            <span id="calcDisplay" class="font-display text-5xl sm:text-6xl font-extrabold tracking-tight text-white">0</span>
-          </div>
-          <div id="calcExpressionHint" class="text-xs text-slate-400 h-4 mt-1"></div>
-        </div>
-
-        <!-- Open QR Banner (When Open QR Mode Selected) -->
-        <div id="openAmountDisplayWrap" class="hidden text-center py-4">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#23D3AC]/20 text-[#23D3AC] text-xs font-bold mb-2">
-            Open Payment Mode
-          </div>
-          <div class="font-display text-2xl sm:text-3xl font-extrabold text-white">Customer Enters Amount</div>
-          <p class="text-xs text-slate-300 mt-1">Generates a dynamic QR allowing the payer to type any amount in their UPI app.</p>
-        </div>
-
-        <!-- Quick Preset Chips -->
-        <div id="quickChipsRow" class="flex flex-wrap items-center justify-center gap-2 mt-4">
-          <button type="button" data-quick="50" class="quick-chip px-3 py-1 text-xs font-bold rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors">+₹50</button>
-          <button type="button" data-quick="100" class="quick-chip px-3 py-1 text-xs font-bold rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors">+₹100</button>
-          <button type="button" data-quick="200" class="quick-chip px-3 py-1 text-xs font-bold rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors">+₹200</button>
-          <button type="button" data-quick="500" class="quick-chip px-3 py-1 text-xs font-bold rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors">+₹500</button>
-          <button type="button" data-quick="1000" class="quick-chip px-3 py-1 text-xs font-bold rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors">+₹1,000</button>
-        </div>
-      </div>
-
-      <!-- Calculator Keypad & Note Input Body -->
-      <div class="p-5 sm:p-6">
-        <!-- Note / Invoice Ref Input -->
-        <div class="flex items-center gap-2 bg-slate-100 rounded-2xl px-3.5 py-2.5 mb-4 border border-slate-200/70">
-          <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-          </svg>
-          <input
-            id="paymentNoteInput"
-            type="text"
-            maxlength="45"
-            placeholder="Add Note / Customer Name / Bill # (Optional)"
-            class="w-full bg-transparent text-sm text-[#0F233C] placeholder-slate-400 focus:outline-none"
-          />
-          <button id="clearNoteBtn" type="button" class="text-xs font-semibold text-slate-400 hover:text-slate-600 hidden">Clear</button>
-        </div>
-
-        <!-- Calculator Grid -->
-        <div id="keypadContainer" class="grid grid-cols-4 gap-2.5 mb-5">
-          <button type="button" data-key="7" class="keypad-btn h-14 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 font-display text-xl font-bold text-[#0F233C]">7</button>
-          <button type="button" data-key="8" class="keypad-btn h-14 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 font-display text-xl font-bold text-[#0F233C]">8</button>
-          <button type="button" data-key="9" class="keypad-btn h-14 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 font-display text-xl font-bold text-[#0F233C]">9</button>
-          <button type="button" data-op="backspace" class="keypad-btn h-14 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200/70 font-display text-lg font-bold text-rose-600 flex items-center justify-center" aria-label="Backspace">
-            ⌫
-          </button>
-
-          <button type="button" data-key="4" class="keypad-btn h-14 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 font-display text-xl font-bold text-[#0F233C]">4</button>
-          <button type="button" data-key="5" class="keypad-btn h-14 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 font-display text-xl font-bold text-[#0F233C]">5</button>
-          <button type="button" data-key="6" class="keypad-btn h-14 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 font-display text-xl font-bold text-[#0F233C]">6</button>
-          <button type="button" data-op="+" class="keypad-btn h-14 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/70 font-display text-xl font-bold text-indigo-700">+</button>
-
-          <button type="button" data-key="1" class="keypad-btn h-14 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 font-display text-xl font-bold text-[#0F233C]">1</button>
-          <button type="button" data-key="2" class="keypad-btn h-14 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 font-display text-xl font-bold text-[#0F233C]">2</button>
-          <button type="button" data-key="3" class="keypad-btn h-14 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 font-display text-xl font-bold text-[#0F233C]">3</button>
-          <button type="button" data-op="-" class="keypad-btn h-14 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/70 font-display text-xl font-bold text-indigo-700">−</button>
-
-          <button type="button" data-key="0" class="keypad-btn h-14 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 font-display text-xl font-bold text-[#0F233C]">0</button>
-          <button type="button" data-key="." class="keypad-btn h-14 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 font-display text-xl font-bold text-[#0F233C]">.</button>
-          <button type="button" data-op="clear" class="keypad-btn h-14 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200/80 font-display text-sm font-extrabold text-amber-800">AC</button>
-          <button type="button" data-op="=" class="keypad-btn h-14 rounded-2xl bg-[#0F233C] hover:bg-slate-800 font-display text-xl font-bold text-[#23D3AC]">=</button>
-        </div>
-
-        <!-- Primary Mint-Teal Generate QR Button -->
-        <button
-          id="generateQrBtn"
-          type="button"
-          class="w-full py-4 px-6 rounded-2xl bg-[#23D3AC] hover:bg-[#1ec29e] active:scale-[0.99] text-[#0F233C] font-display font-extrabold text-base sm:text-lg mint-glow transition-all flex items-center justify-center gap-2.5"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h6v6H3V3zm12 0h6v6h-6V3zM3 15h6v6H3v-6zm12 3h3m3 0h-3m0-3v6" />
-          </svg>
-          <span>Generate QR Code</span>
-        </button>
-
-        <!-- Scroll Cue to Payment History -->
-        <div class="mt-4 flex items-center justify-between text-xs text-slate-500 pt-3 border-t border-slate-100">
-          <span>Verified Paid Total: <strong id="miniPaidTotal" class="text-[#0F233C]">₹0.00</strong></span>
-          <a href="#historySection" class="font-bold text-[#0F233C] hover:text-indigo-600 flex items-center gap-1">
-            <span>View Payment History</span>
-            <span>↓</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. BELOW-THE-FOLD VERIFIED PAID COLLECTIONS & HISTORY -->
-    <section id="historySection" class="bg-white rounded-[28px] p-5 sm:p-6 card-shadow border border-slate-200/70 scroll-mt-20">
-      <!-- Verified Balance Banner -->
-      <div class="bg-[#0F233C] text-white rounded-2xl p-5 mb-5 flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <div class="text-[11px] font-bold uppercase tracking-wider text-[#23D3AC] flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-[#23D3AC]"></span>
-            <span>Verified Paid Collections Only</span>
-          </div>
-          <div id="verifiedBalanceTotal" class="font-display text-3xl sm:text-4xl font-extrabold mt-1">₹0.00</div>
-          <div class="text-xs text-slate-400 mt-1">Unpaid or cancelled QRs are automatically excluded from this ledger.</div>
-        </div>
-
-        <div class="flex flex-col items-end gap-2">
-          <div class="text-right">
-            <div class="text-[11px] text-slate-400">Today's Paid</div>
-            <div id="todayPaidTotal" class="font-display text-lg font-extrabold text-[#23D3AC]">₹0.00</div>
-          </div>
-          <button
-            id="exportCsvBtn"
-            type="button"
-            class="px-3 py-1.5 text-xs font-bold bg-white/10 hover:bg-white/20 text-white rounded-xl transition-colors"
-          >
-            ⬇ Export CSV
-          </button>
-        </div>
-      </div>
-
-      <!-- Search & Filter Header -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-        <div>
-          <h2 class="font-display text-lg font-extrabold text-[#0F233C]">Verified Payment History</h2>
-          <p class="text-xs text-slate-500">Only payments confirmed via "Mark as Paid" appear here.</p>
-        </div>
-        <div class="relative sm:w-60">
-          <input
-            id="historySearchInput"
-            type="text"
-            placeholder="Search note, ref, or ₹..."
-            class="w-full pl-3.5 pr-8 py-2 text-xs font-medium bg-slate-100 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#23D3AC]"
-          />
-        </div>
-      </div>
-
-      <!-- Transaction Feed List -->
-      <div id="historyList" class="divide-y divide-slate-100">
-        <!-- Populated dynamically -->
-      </div>
-    </section>
-
-  </main>
-
-  <!-- PROFESSIONAL BRAND FOOTER -->
-  <footer class="bg-[#0F233C] text-slate-400 py-6 px-4 border-t border-white/10">
-    <div class="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-      <div class="flex items-center gap-2.5">
-        <div class="w-7 h-7 rounded-lg bg-[#23D3AC]/15 border border-[#23D3AC]/30 flex items-center justify-center">
-          <span class="font-display font-extrabold text-xs text-[#23D3AC]">EP</span>
-        </div>
-        <div>
-          <div class="text-xs font-bold text-white">Easy Pay by Hrithik</div>
-          <div class="text-[11px] text-slate-400">Powered by <span class="text-[#23D3AC] font-semibold">The Hrithik Vision</span></div>
-        </div>
-      </div>
-      <div class="text-[11px] text-slate-400">
-        100% Client-Side Privacy • Zero Unpaid Ledger Clutter
-      </div>
-    </div>
-  </footer>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL 1: CENTER QR PRESENTATION SCREEN (MATCHING REFERENCE DESIGN)    -->
-  <!-- ===================================================================== -->
-  <div id="qrModal" class="fixed inset-0 z-50 hidden bg-[#0F233C]/95 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-[#0F233C] border border-white/15 rounded-[32px] p-6 text-white shadow-2xl flex flex-col items-center text-center relative">
-      <!-- Top Brand Header inside QR Card -->
-      <div class="flex items-center gap-2 mb-4">
-        <div class="w-6 h-6 rounded-md bg-[#23D3AC] flex items-center justify-center text-[#0F233C] font-display font-extrabold text-xs">E</div>
-        <span class="font-display font-bold text-sm tracking-wide text-white">Easy Pay <span class="text-[#23D3AC]">by Hrithik</span></span>
-      </div>
-
-      <!-- White QR Card -->
-      <div class="w-full bg-white rounded-3xl p-5 text-[#0F233C] shadow-xl mb-4">
-        <div id="qrModalMerchant" class="font-display font-extrabold text-base text-[#0F233C] mb-0.5">Easy Pay Merchant</div>
-        <div id="qrModalAmountLabel" class="font-display font-extrabold text-2xl text-indigo-600 mb-3">₹0.00</div>
-
-        <div class="mx-auto w-52 h-52 p-2.5 bg-white border-2 border-slate-100 rounded-2xl flex items-center justify-center shadow-inner">
-          <canvas id="qrCanvas" width="192" height="192" class="block"></canvas>
-        </div>
-
-        <!-- Green UPI Handle Pill -->
-        <div class="mt-3.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#23D3AC]/20 text-[#0F233C] text-xs font-bold">
-          <svg class="w-3.5 h-3.5 text-emerald-700" fill="currentColor" viewBox="0 0 20 20">
-            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
-          </svg>
-          <span id="qrModalUpiPill">••••••@fam</span>
-        </div>
-
-        <div id="qrModalNoteText" class="text-[11px] text-slate-500 mt-2 font-medium"></div>
-      </div>
-
-      <p id="qrModalHelperText" class="text-xs text-slate-300 mb-4 px-2">
-        Scan with any UPI app (GPay, PhonePe, Paytm, BHIM). Tap below only after payment succeeds.
-      </p>
-
-      <!-- Open QR Paid Amount Entry (Shown only for Open QR mode) -->
-      <div id="openPaidInputWrap" class="hidden w-full mb-3">
-        <input
-          id="openPaidAmountInput"
-          type="number"
-          min="1"
-          step="0.01"
-          placeholder="Enter received ₹ amount to record"
-          class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 text-sm font-bold text-center focus:outline-none focus:border-[#23D3AC]"
-        />
-      </div>
-
-      <!-- Confirm Paid CTA -->
-      <button
-        id="markAsPaidBtn"
-        type="button"
-        class="w-full py-3.5 px-5 rounded-2xl bg-[#23D3AC] hover:bg-[#1ec29e] text-[#0F233C] font-display font-extrabold text-sm sm:text-base mint-glow transition-all mb-2.5"
-      >
-        ✅ Mark as Paid &amp; Record
-      </button>
-
-      <!-- Close Without Recording CTA -->
-      <button
-        id="closeQrModalBtn"
-        type="button"
-        class="w-full py-2.5 px-5 rounded-2xl bg-white/10 hover:bg-white/15 text-slate-300 font-semibold text-xs transition-colors"
-      >
-        Close (Do Not Record)
-      </button>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL 2: SUBSCRIPTION & 12-DIGIT UTR VERIFICATION GATEWAY             -->
-  <!-- ===================================================================== -->
-  <div id="planModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-    <div class="w-full max-w-md bg-white rounded-3xl p-6 shadow-2xl border border-slate-200 my-auto">
-      <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
-        <div>
-          <h3 class="font-display font-extrabold text-lg text-[#0F233C]">Easy Pay Pro Plans</h3>
-          <p class="text-xs text-slate-500">Instant activation via 12-digit UPI UTR verification</p>
-        </div>
-        <button id="closePlanModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
-      </div>
-
-      <!-- Plan Selector Cards -->
-      <div class="grid grid-cols-2 gap-3 mb-4">
-        <button
-          id="selectPlan1Btn"
-          type="button"
-          class="p-3.5 rounded-2xl border-2 border-[#23D3AC] bg-emerald-50/50 text-left transition-all"
-        >
-          <div class="text-[11px] font-bold uppercase text-emerald-700">1 Month Plan</div>
-          <div class="font-display text-2xl font-extrabold text-[#0F233C] mt-0.5">₹300</div>
-          <div class="text-[11px] text-slate-500 mt-1">30 Days Full Access</div>
-        </button>
-
-        <button
-          id="selectPlan3Btn"
-          type="button"
-          class="p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 text-left transition-all relative"
-        >
-          <span class="absolute -top-2.5 right-2.5 px-2 py-0.5 text-[9px] font-extrabold uppercase bg-[#0F233C] text-[#23D3AC] rounded-full">Save ₹200</span>
-          <div class="text-[11px] font-bold uppercase text-indigo-600">3 Months Plan</div>
-          <div class="font-display text-2xl font-extrabold text-[#0F233C] mt-0.5">₹700</div>
-          <div class="text-[11px] text-slate-500 mt-1">90 Days Full Access</div>
-        </button>
-      </div>
-
-      <!-- Payment QR for Subscription -->
-      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex items-center gap-4 mb-4">
-        <div class="p-2 bg-white rounded-xl border border-slate-200 shrink-0">
-          <canvas id="subQrCanvas" width="96" height="96"></canvas>
-        </div>
-        <div class="min-w-0">
-          <div class="text-xs font-bold text-[#0F233C]">Pay <span id="subPayAmountText" class="text-indigo-600">₹300</span> via UPI</div>
-          <p class="text-[11px] text-slate-500 mt-0.5">Scan QR with GPay, PhonePe, or Paytm, then enter the 12-digit UTR / Ref number below.</p>
-          <div class="mt-1.5 inline-block px-2 py-0.5 rounded bg-slate-200/70 text-[10px] font-bold text-slate-700">Auto-Verifies 12-Digit UTR</div>
-        </div>
-      </div>
-
-      <!-- 12-Digit UTR Input -->
-      <div class="mb-4">
-        <label for="utrInput" class="block text-xs font-bold text-[#0F233C] mb-1">Enter 12-Digit UPI UTR / Reference Number</label>
-        <input
-          id="utrInput"
-          type="text"
-          inputmode="numeric"
-          maxlength="12"
-          placeholder="e.g. 432981746512"
-          class="w-full px-4 py-3 text-base font-mono font-bold tracking-widest border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#23D3AC]"
-        />
-        <p id="utrErrorMsg" class="hidden text-xs font-semibold text-rose-600 mt-1.5"></p>
-      </div>
-
-      <button
-        id="verifyUtrBtn"
-        type="button"
-        class="w-full py-3.5 px-5 rounded-2xl bg-[#0F233C] hover:bg-slate-800 text-[#23D3AC] font-display font-extrabold text-sm transition-colors"
-      >
-        Verify UTR &amp; Activate Plan
-      </button>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL 3: OWNER ADMIN PASSWORD UNLOCK PROMPT                           -->
-  <!-- ===================================================================== -->
-  <div id="unlockModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="w-full max-w-xs bg-white rounded-3xl p-6 shadow-2xl border border-slate-200 text-center">
-      <div class="w-12 h-12 rounded-2xl bg-[#0F233C] text-[#23D3AC] mx-auto flex items-center justify-center mb-3">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-        </svg>
-      </div>
-      <h3 class="font-display font-extrabold text-base text-[#0F233C]">Owner Profile Locked</h3>
-      <p class="text-xs text-slate-500 mt-1 mb-4">Enter Owner PIN to edit UPI ID &amp; settings (Default: <strong>1234</strong>)</p>
-
-      <input
-        id="unlockPinInput"
-        type="password"
-        placeholder="Enter PIN"
-        class="w-full px-4 py-2.5 text-center text-base font-bold tracking-widest border border-slate-300 rounded-xl mb-2 focus:outline-none focus:ring-2 focus:ring-[#23D3AC]"
-      />
-      <p id="unlockErrorMsg" class="hidden text-xs font-semibold text-rose-600 mb-2">Incorrect PIN. Please try again.</p>
-
-      <div class="flex gap-2 mt-3">
-        <button id="cancelUnlockBtn" type="button" class="flex-1 py-2.5 text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl">Cancel</button>
-        <button id="confirmUnlockBtn" type="button" class="flex-1 py-2.5 text-xs font-bold text-[#0F233C] bg-[#23D3AC] hover:bg-[#1ec29e] rounded-xl">Unlock</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- TOAST NOTIFICATION -->
-  <div id="toastBanner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl bg-[#0F233C] text-white text-xs font-semibold shadow-xl border border-white/15"></div>
-
-  <!-- APPLICATION SCRIPT -->
-  <script>
-    (function () {
-      const STORAGE_KEY = 'easypay_ritik_v1';
-
-      // Default Persistent State
-      const defaultState = {
-        upiId: 'Misterritik@fam',
-        merchantName: 'Easy Pay Merchant',
-        maskUpi: true,
-        adminPin: '8809',
-        voiceEnabled: true,
-        planExpiry: Date.now() + 30 * 24 * 60 * 60 * 1000,
-        usedUtrs: [],
-        paidHistory: []
-      };
-
-      let state = loadState();
-      let isAdminUnlocked = false;
-      let qrMode = 'fixed'; // 'fixed' | 'open'
-      let calcString = '0';
-      let activeQrAmount = 0;
-      let activeQrNote = '';
-      let selectedPlanMonths = 1; // 1 => ₹300, 3 => ₹800
-
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return { ...defaultState };
-          return { ...defaultState, ...JSON.parse(raw) };
-        } catch (e) {
-          return { ...defaultState };
-        }
-      }
-
-      function saveState() {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      }
-
-      // Utility: Mask UPI ID (e.g., Misterritik@fam -> ••••••@fam)
-      function getDisplayUpi() {
-        if (!state.maskUpi) return state.upiId;
-        const parts = state.upiId.split('@');
-        if (parts.length !== 2) return '••••••';
-        return '••••••@' + parts[1];
-      }
-
-      // Utility: Toast Notification
-      let toastTimer = null;
-      function showToast(msg) {
-        const el = document.getElementById('toastBanner');
-        el.textContent = msg;
-        el.classList.remove('hidden');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
-      }
-
-      // Utility: English Voice Confirmation
-      function speakEnglish(text) {
-        if (!state.voiceEnabled || !('speechSynthesis' in window)) return;
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = 'en-IN';
-        utter.rate = 1.02;
-        window.speechSynthesis.speak(utter);
-      }
-
-      // Safe Arithmetic Evaluator for Keypad
-      function evaluateExpression(expr) {
-        const sanitized = expr.replace(/[^0-9+\-.]/g, '');
-        if (!sanitized) return 0;
-        const tokens = sanitized.match(/(\d+\.?\d*|\.\d+|[+-])/g);
-        if (!tokens) return 0;
-        let total = parseFloat(tokens[0]) || 0;
-        for (let i = 1; i < tokens.length; i += 2) {
-          const op = tokens[i];
-          const nextVal = parseFloat(tokens[i + 1]);
-          if (isNaN(nextVal)) break;
-          if (op === '+') total += nextVal;
-          if (op === '-') total -= nextVal;
-        }
-        return Math.max(0, Math.round(total * 100) / 100);
-      }
-
-      function updateCalcUI() {
-        const display = document.getElementById('calcDisplay');
-        const hint = document.getElementById('calcExpressionHint');
-        const hasOp = /[+-]/.test(calcString.slice(1));
-        display.textContent = calcString;
-        if (hasOp) {
-          const preview = evaluateExpression(calcString);
-          hint.textContent = '= ₹' + preview.toLocaleString('en-IN');
-        } else {
-          hint.textContent = '';
-        }
-      }
-
-      // Render Merchant Identity & Plan Status
-      function renderHeaderAndStats() {
-        const maskedUpi = getDisplayUpi();
-        document.getElementById('navUpiMask').textContent = maskedUpi;
-        document.getElementById('displayMerchantName').textContent = state.merchantName;
-        document.getElementById('voiceIcon').textContent = state.voiceEnabled ? '🔊' : '🔇';
-
-        // Subscription Days Left
-        const msLeft = state.planExpiry - Date.now();
-        const daysLeft = Math.max(0, Math.ceil(msLeft / (1000 * 60 * 60 * 24)));
-        const badge = document.getElementById('navPlanBadge');
-        if (daysLeft > 0) {
-          badge.textContent = daysLeft + 'd Active';
-          badge.className = 'text-emerald-300 font-medium';
-        } else {
-          badge.textContent = 'Expired';
-          badge.className = 'text-rose-400 font-bold';
-        }
-
-        // Verified Paid Totals (ONLY confirmed paid records)
-        const totalPaid = state.paidHistory.reduce((sum, item) => sum + item.amount, 0);
-        const todayStr = new Date().toDateString();
-        const todayPaid = state.paidHistory
-          .filter(item => new Date(item.timestamp).toDateString() === todayStr)
-          .reduce((sum, item) => sum + item.amount, 0);
-
-        document.getElementById('navPaidCount').textContent = state.paidHistory.length;
-        document.getElementById('miniPaidTotal').textContent = '₹' + totalPaid.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        document.getElementById('verifiedBalanceTotal').textContent = '₹' + totalPaid.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        document.getElementById('todayPaidTotal').textContent = '₹' + todayPaid.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      }
-
-      // Render Verified Payment History Feed
-      function renderHistory() {
-        const listEl = document.getElementById('historyList');
-        const query = document.getElementById('historySearchInput').value.trim().toLowerCase();
-
-        const filtered = state.paidHistory.filter(tx => {
-          if (!query) return true;
-          return (
-            tx.note.toLowerCase().includes(query) ||
-            tx.refId.toLowerCase().includes(query) ||
-            String(tx.amount).includes(query)
-          );
-        });
-
-        if (filtered.length === 0) {
-          listEl.innerHTML = `
-            <div class="py-10 text-center">
-              <div class="text-sm font-bold text-slate-400">No verified payments recorded yet</div>
-              <p class="text-xs text-slate-400 mt-1">Generate a QR above and click "Mark as Paid" once received.</p>
-            </div>
-          `;
-          return;
-        }
-
-        listEl.innerHTML = filtered
-          .map(tx => {
-            const d = new Date(tx.timestamp);
-            const timeLabel = d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' }) + ' • ' + d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
-            const initials = (tx.note || 'UP').slice(0, 2).toUpperCase();
-            return `
-              <div class="py-3.5 flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3 min-w-0">
-                  <div class="w-10 h-10 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-display font-extrabold text-xs flex items-center justify-center shrink-0">
-                    ${initials}
-                  </div>
-                  <div class="min-w-0">
-                    <div class="text-sm font-bold text-[#0F233C] truncate">${escapeHtml(tx.note || 'UPI Customer Payment')}</div>
-                    <div class="text-[11px] text-slate-400 flex items-center gap-1.5">
-                      <span>${timeLabel}</span>
-                      <span>•</span>
-                      <span class="font-mono text-slate-500">${tx.refId}</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="text-right shrink-0">
-                  <div class="font-display font-extrabold text-sm sm:text-base text-emerald-600">+₹${tx.amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
-                  <div class="text-[10px] font-bold uppercase text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded inline-block">Verified Paid</div>
-                </div>
-              </div>
-            `;
-          })
-          .join('');
-      }
-
-      function escapeHtml(str) {
-        return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-      }
-
-      // Keypad Events
-      document.getElementById('keypadContainer').addEventListener('click', e => {
-        const btn = e.target.closest('button');
-        if (!btn) return;
-        const key = btn.dataset.key;
-        const op = btn.dataset.op;
-
-        if (key !== undefined) {
-          if (calcString === '0' && key !== '.') {
-            calcString = key;
-          } else {
-            // Prevent duplicate decimal points in current number segment
-            const lastNum = calcString.split(/[+-]/).pop();
-            if (key === '.' && lastNum.includes('.')) return;
-            if (calcString.length < 14) calcString += key;
-          }
-          updateCalcUI();
-        } else if (op) {
-          if (op === 'clear') {
-            calcString = '0';
-          } else if (op === 'backspace') {
-            calcString = calcString.length > 1 ? calcString.slice(0, -1) : '0';
-          } else if (op === '+' || op === '-') {
-            const lastChar = calcString.slice(-1);
-            if (lastChar === '+' || lastChar === '-') {
-              calcString = calcString.slice(0, -1) + op;
-            } else {
-              calcString += op;
-            }
-          } else if (op === '=') {
-            calcString = String(evaluateExpression(calcString));
-          }
-          updateCalcUI();
-        }
-      });
-
-      // Quick Additive Chips
-      document.querySelectorAll('.quick-chip').forEach(chip => {
-        chip.addEventListener('click', () => {
-          const addVal = parseFloat(chip.dataset.quick) || 0;
-          const current = evaluateExpression(calcString);
-          calcString = String(Math.round((current + addVal) * 100) / 100);
-          updateCalcUI();
-        });
-      });
-
-      // Mode Toggle (Fixed ₹ vs Open QR)
-      const tabFixed = document.getElementById('tabFixedMode');
-      const tabOpen = document.getElementById('tabOpenMode');
-      tabFixed.addEventListener('click', () => {
-        qrMode = 'fixed';
-        tabFixed.className = 'px-3 py-1 text-xs font-bold rounded-lg bg-[#23D3AC] text-[#0F233C] transition-all';
-        tabOpen.className = 'px-3 py-1 text-xs font-bold rounded-lg text-slate-300 hover:text-white transition-all';
-        document.getElementById('fixedAmountDisplayWrap').classList.remove('hidden');
-        document.getElementById('quickChipsRow').classList.remove('hidden');
-        document.getElementById('keypadContainer').classList.remove('hidden');
-        document.getElementById('openAmountDisplayWrap').classList.add('hidden');
-      });
-
-      tabOpen.addEventListener('click', () => {
-        qrMode = 'open';
-        tabOpen.className = 'px-3 py-1 text-xs font-bold rounded-lg bg-[#23D3AC] text-[#0F233C] transition-all';
-        tabFixed.className = 'px-3 py-1 text-xs font-bold rounded-lg text-slate-300 hover:text-white transition-all';
-        document.getElementById('fixedAmountDisplayWrap').classList.add('hidden');
-        document.getElementById('quickChipsRow').classList.add('hidden');
-        document.getElementById('keypadContainer').classList.add('hidden');
-        document.getElementById('openAmountDisplayWrap').classList.remove('hidden');
-      });
-
-      // Note Input Clear Button
-      const noteInput = document.getElementById('paymentNoteInput');
-      const clearNoteBtn = document.getElementById('clearNoteBtn');
-      noteInput.addEventListener('input', () => {
-        clearNoteBtn.classList.toggle('hidden', !noteInput.value);
-      });
-      clearNoteBtn.addEventListener('click', () => {
-        noteInput.value = '';
-        clearNoteBtn.classList.add('hidden');
-      });
-
-      // Generate Dynamic UPI QR Code
-      document.getElementById('generateQrBtn').addEventListener('click', () => {
-        // Check Subscription Status
-        if (state.planExpiry <= Date.now()) {
-          showToast('Plan expired! Please renew via Plans to continue.');
-          openSubscriptionModal();
-          return;
-        }
-
-        const note = noteInput.value.trim();
-        let amount = 0;
-
-        if (qrMode === 'fixed') {
-          amount = evaluateExpression(calcString);
-          if (amount <= 0) {
-            showToast('Please enter an amount greater than ₹0.');
-            return;
-          }
-          calcString = String(amount);
-          updateCalcUI();
-        }
-
-        activeQrAmount = amount;
-        activeQrNote = note;
-
-        // Build Standard NPCI UPI Deep Link
-        const params = new URLSearchParams({
-          pa: state.upiId,
-          pn: state.merchantName,
-          cu: 'INR'
-        });
-        if (qrMode === 'fixed' && amount > 0) {
-          params.set('am', amount.toFixed(2));
-        }
-        if (note) {
-          params.set('tn', note);
-        }
-        const upiUri = 'upi://pay?' + params.toString();
-
-        // Render QR on Canvas
-        new QRious({
-          element: document.getElementById('qrCanvas'),
-          value: upiUri,
-          size: 192,
-          level: 'M',
-          foreground: '#0F233C',
-          background: '#FFFFFF'
-        });
-
-        // Populate Modal UI
-        document.getElementById('qrModalMerchant').textContent = state.merchantName;
-        document.getElementById('qrModalUpiPill').textContent = getDisplayUpi();
-        document.getElementById('qrModalNoteText').textContent = note ? 'Note: ' + note : '';
-
-        if (qrMode === 'fixed') {
-          document.getElementById('qrModalAmountLabel').textContent = '₹' + amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-          document.getElementById('openPaidInputWrap').classList.add('hidden');
-        } else {
-          document.getElementById('qrModalAmountLabel').textContent = 'Any Amount (Open QR)';
-          document.getElementById('openPaidAmountInput').value = '';
-          document.getElementById('openPaidInputWrap').classList.remove('hidden');
-        }
-
-        document.getElementById('qrModal').classList.remove('hidden');
-      });
-
-      // Mark as Paid & Record (Strictly the ONLY way funds enter history)
-      document.getElementById('markAsPaidBtn').addEventListener('click', () => {
-        let finalPaidAmount = activeQrAmount;
-        if (qrMode === 'open') {
-          finalPaidAmount = parseFloat(document.getElementById('openPaidAmountInput').value);
-          if (isNaN(finalPaidAmount) || finalPaidAmount <= 0) {
-            showToast('Enter the received ₹ amount before confirming.');
-            return;
-          }
-        }
-
-        const refId = 'TXN' + Math.floor(100000 + Math.random() * 900000);
-        state.paidHistory.unshift({
-          id: Date.now(),
-          refId,
-          amount: Math.round(finalPaidAmount * 100) / 100,
-          note: activeQrNote || (qrMode === 'open' ? 'Open QR Payment' : 'UPI Payment'),
-          timestamp: Date.now()
-        });
-
-        saveState();
-        renderHeaderAndStats();
-        renderHistory();
-
-        // Reset Keypad & Close Modal
-        calcString = '0';
-        updateCalcUI();
-        noteInput.value = '';
-        clearNoteBtn.classList.add('hidden');
-        document.getElementById('qrModal').classList.add('hidden');
-
-        showToast('₹' + finalPaidAmount.toLocaleString('en-IN') + ' verified & recorded!');
-        speakEnglish('Payment of ' + finalPaidAmount + ' rupees received and verified.');
-      });
-
-      document.getElementById('closeQrModalBtn').addEventListener('click', () => {
-        document.getElementById('qrModal').classList.add('hidden');
-        showToast('QR closed without adding to balance.');
-      });
-
-      // Voice Toggle
-      document.getElementById('voiceToggleBtn').addEventListener('click', () => {
-        state.voiceEnabled = !state.voiceEnabled;
-        saveState();
-        renderHeaderAndStats();
-        showToast(state.voiceEnabled ? 'Voice confirmation ON' : 'Voice confirmation OFF');
-      });
-
-      // History Search & CSV Export
-      document.getElementById('historySearchInput').addEventListener('input', renderHistory);
-
-      document.getElementById('exportCsvBtn').addEventListener('click', () => {
-        if (state.paidHistory.length === 0) {
-          showToast('No verified payments to export.');
-          return;
-        }
-        const rows = [['Ref ID', 'Date & Time', 'Note', 'Amount (INR)', 'Status']];
-        state.paidHistory.forEach(tx => {
-          rows.push([tx.refId, new Date(tx.timestamp).toLocaleString('en-IN'), '"' + tx.note.replace(/"/g, '""') + '"', tx.amount.toFixed(2), 'VERIFIED PAID']);
-        });
-        const csvContent = 'data:text/csv;charset=utf-8,' + rows.map(r => r.join(',')).join('\n');
-        const link = document.createElement('a');
-        link.href = encodeURI(csvContent);
-        link.download = 'EasyPay_Verified_History_' + new Date().toISOString().slice(0, 10) + '.csv';
-        link.click();
-      });
-
-      // ===================================================================
-      // OWNER ADMIN LOCK / UNLOCK LOGIC
-      // ===================================================================
-      document.getElementById('adminLockBtn').addEventListener('click', () => {
-        if (isAdminUnlocked) {
-          document.getElementById('adminPanel').classList.toggle('hidden');
-          return;
-        }
-        document.getElementById('unlockPinInput').value = '';
-        document.getElementById('unlockErrorMsg').classList.add('hidden');
-        document.getElementById('unlockModal').classList.remove('hidden');
-        setTimeout(() => document.getElementById('unlockPinInput').focus(), 50);
-      });
-
-      document.getElementById('cancelUnlockBtn').addEventListener('click', () => {
-        document.getElementById('unlockModal').classList.add('hidden');
-      });
-
-      document.getElementById('confirmUnlockBtn').addEventListener('click', () => {
-        const entered = document.getElementById('unlockPinInput').value.trim();
-        if (entered === state.adminPin) {
-          isAdminUnlocked = true;
-          document.getElementById('unlockModal').classList.add('hidden');
-          document.getElementById('merchantUpiInput').value = state.upiId;
-          document.getElementById('merchantNameInput').value = state.merchantName;
-          document.getElementById('maskUpiCheckbox').checked = state.maskUpi;
-          document.getElementById('adminPanel').classList.remove('hidden');
-          showToast('Owner profile unlocked.');
-        } else {
-          document.getElementById('unlockErrorMsg').classList.remove('hidden');
-        }
-      });
-
-      document.getElementById('saveMerchantBtn').addEventListener('click', () => {
-        const newUpi = document.getElementById('merchantUpiInput').value.trim();
-        const newName = document.getElementById('merchantNameInput').value.trim();
-        if (!newUpi || !newUpi.includes('@')) {
-          showToast('Enter a valid UPI ID containing @');
-          return;
-        }
-        state.upiId = newUpi;
-        state.merchantName = newName || 'Easy Pay Merchant';
-        state.maskUpi = document.getElementById('maskUpiCheckbox').checked;
-        saveState();
-        renderHeaderAndStats();
-
-        // Auto-lock immediately after saving so customers cannot tamper
-        isAdminUnlocked = false;
-        document.getElementById('adminPanel').classList.add('hidden');
-        showToast('Settings saved & profile auto-locked!');
-      });
-
-      document.getElementById('lockAdminNowBtn').addEventListener('click', () => {
-        isAdminUnlocked = false;
-        document.getElementById('adminPanel').classList.add('hidden');
-        showToast('Owner profile locked.');
-      });
-
-      document.getElementById('updatePinBtn').addEventListener('click', () => {
-        const oldPin = document.getElementById('oldPinInput').value.trim();
-        const newPin = document.getElementById('newPinInput').value.trim();
-        if (oldPin !== state.adminPin) {
-          showToast('Current PIN is incorrect.');
-          return;
-        }
-        if (newPin.length < 4) {
-          showToast('New PIN must be at least 4 characters.');
-          return;
-        }
-        state.adminPin = newPin;
-        saveState();
-        document.getElementById('oldPinInput').value = '';
-        document.getElementById('newPinInput').value = '';
-        showToast('Owner PIN updated successfully!');
-      });
-
-      // Download Standalone Website HTML
-      document.getElementById('downloadStandaloneBtn').addEventListener('click', () => {
-        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-        const blob = new Blob([htmlContent], { type: 'text/html' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'index.html';
-        a.click();
-        URL.revokeObjectURL(url);
-      });
-
-      // ===================================================================
-      // SUBSCRIPTION GATEWAY (₹299 / 1 MO & ₹799 / 3 MO + 12-DIGIT UTR)
-      // ===================================================================
-      function renderSubscriptionQr() {
-        const amount = selectedPlanMonths === 1 ? 300 : 700;
-        document.getElementById('subPayAmountText').textContent = '₹' + amount;
-        const subUri = `upi://pay?pa=${encodeURIComponent(state.upiId)}&pn=${encodeURIComponent('Easy Pay Subscription')}&am=${amount}.00&cu=INR&tn=${encodeURIComponent(selectedPlanMonths + 'M Plan Renewal')}`;
-        new QRious({
-          element: document.getElementById('subQrCanvas'),
-          value: subUri,
-          size: 96,
-          level: 'M',
-          foreground: '#0F233C',
-          background: '#FFFFFF'
-        });
-      }
-
-      function openSubscriptionModal() {
-        document.getElementById('utrInput').value = '';
-        document.getElementById('utrErrorMsg').classList.add('hidden');
-        renderSubscriptionQr();
-        document.getElementById('planModal').classList.remove('hidden');
-      }
-
-      document.getElementById('openPlansBtn').addEventListener('click', openSubscriptionModal);
-      document.getElementById('closePlanModalBtn').addEventListener('click', () => {
-        document.getElementById('planModal').classList.add('hidden');
-      });
-
-      document.getElementById('selectPlan1Btn').addEventListener('click', () => {
-        selectedPlanMonths = 1;
-        document.getElementById('selectPlan1Btn').className = 'p-3.5 rounded-2xl border-2 border-[#23D3AC] bg-emerald-50/50 text-left transition-all';
-        document.getElementById('selectPlan3Btn').className = 'p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 text-left transition-all relative';
-        renderSubscriptionQr();
-      });
-
-      document.getElementById('selectPlan3Btn').addEventListener('click', () => {
-        selectedPlanMonths = 3;
-        document.getElementById('selectPlan3Btn').className = 'p-3.5 rounded-2xl border-2 border-[#23D3AC] bg-emerald-50/50 text-left transition-all relative';
-        document.getElementById('selectPlan1Btn').className = 'p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 text-left transition-all';
-        renderSubscriptionQr();
-      });
-
-      // Strict Anti-Fake 12-Digit UTR Validation
-      function isValidUtr(utr) {
-        if (!/^\d{12}$/.test(utr)) return 'UTR must be an exact 12-digit numeric code.';
-        if (/^(\d)\1{11}$/.test(utr)) return 'Invalid UTR: Repeated single digits are not accepted.';
-        if (['123456789012', '012345678901', '987654321098', '111222333444'].includes(utr)) {
-          return 'Invalid UTR: Sequential dummy numbers are blocked.';
-        }
-        const uniqueDigits = new Set(utr.split('')).size;
-        if (uniqueDigits < 4) return 'Invalid UTR: Please enter a genuine bank 12-digit UTR number.';
-        if (state.usedUtrs.includes(utr)) return 'This UTR number has already been redeemed.';
-        return null;
-      }
-
-      document.getElementById('verifyUtrBtn').addEventListener('click', () => {
-        const utr = document.getElementById('utrInput').value.trim();
-        const errEl = document.getElementById('utrErrorMsg');
-        const validationError = isValidUtr(utr);
-
-        if (validationError) {
-          errEl.textContent = validationError;
-          errEl.classList.remove('hidden');
-          return;
-        }
-
-        errEl.classList.add('hidden');
-        state.usedUtrs.push(utr);
-        const daysToAdd = selectedPlanMonths === 1 ? 30 : 90;
-        const baseTime = Math.max(Date.now(), state.planExpiry);
-        state.planExpiry = baseTime + daysToAdd * 24 * 60 * 60 * 1000;
-
-        saveState();
-        renderHeaderAndStats();
-        document.getElementById('planModal').classList.add('hidden');
-        showToast(`UTR Verified! +${daysToAdd} days added to your Easy Pay plan.`);
-      });
-
-      // Initial Boot
-      updateCalcUI();
-      renderHeaderAndStats();
-      renderHistory();
-    })();
-  </script>
+<!-- TOP NAVIGATION BAR -->
+<header class="sticky top-0 z-30 bg-[#0F233C] text-white border-b border-white/10 shadow-md">
+<div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+<!-- Brand Identity & Custom SVG Logo -->
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#23D3AC] to-[#11998E] p-0.5 shadow-md shrink-0">
+<div class="w-full h-full bg-[#0F233C] rounded-[10px] flex items-center justify-center relative">
+<svg class="w-6 h-6" viewBox="0 0 32 32" fill="none">
+<path d="M7 7H24V11.5H12V14H21.5V18H12V20.5H24.5V25H7V7Z" fill="#23D3AC"/>
+<circle cx="25" cy="7" r="2.5" fill="#FFFFFF"/>
+</svg>
+</div>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-white truncate">Easy Pay</span>
+<span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-[#23D3AC]/20 text-[#23D3AC] border border-[#23D3AC]/30 shrink-0">
+by Ritik
+</span>
+</div>
+<div class="text-[11px] text-slate-400 flex items-center gap-1.5 truncate">
+<span class="w-1.5 h-1.5 rounded-full bg-[#23D3AC] shrink-0"></span>
+<span id="navUpiMask" class="truncate">••••••@fam</span>
+<span class="text-slate-600">•</span>
+<span id="navPlanBadge" class="text-emerald-300 font-medium">7d Trial</span>
+</div>
+</div>
+</div>
+
+<!-- Quick Action Controls -->
+<div class="flex items-center gap-1.5 shrink-0">
+<a
+href="#historySection"
+class="px-2 py-1.5 text-xs font-semibold text-slate-200 bg-white/10 hover:bg-white/15 rounded-lg transition-colors flex items-center gap-1"
+title="Jump to Verified Payment History"
+>
+<span class="hidden sm:inline">History</span>
+<span id="navPaidCount" class="px-1.5 py-0.2 bg-[#23D3AC] text-[#0F233C] font-bold rounded-full text-[10px]">0</span>
+</a>
+
+<button
+id="openAccountBtn"
+type="button"
+class="px-2.5 py-1.5 text-xs font-semibold text-slate-200 bg-white/10 hover:bg-white/15 rounded-lg transition-colors flex items-center gap-1"
+title="My Account, Plan History, Support & Terms"
+>
+<svg class="w-3.5 h-3.5 text-[#23D3AC]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+</svg>
+<span>Account</span>
+</button>
+
+<button
+id="voiceToggleBtn"
+type="button"
+class="px-2 py-1.5 text-xs font-semibold text-slate-200 bg-white/10 hover:bg-white/15 rounded-lg transition-colors"
+title="Toggle Voice Confirmation"
+>
+<span id="voiceIcon">🔊</span>
+</button>
+
+<button
+id="openPlansBtn"
+type="button"
+class="px-2.5 py-1.5 text-xs font-semibold text-[#0F233C] bg-[#23D3AC] hover:bg-[#1ec29e] rounded-lg transition-colors font-display"
+>
+Plans
+</button>
+
+<button
+id="adminLockBtn"
+type="button"
+class="px-2.5 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg transition-colors flex items-center gap-1"
+title="Personal Owner Lock"
+>
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+</svg>
+<span class="hidden sm:inline">Owner</span>
+</button>
+</div>
+</div>
+</header>
+
+<!-- TRIAL / EXPIRY STATUS STRIP -->
+<div id="trialStatusBanner" class="bg-indigo-950 text-indigo-100 text-xs py-2 px-4 border-b border-white/10">
+<div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+<span id="trialBannerText">🎁 Free Trial Active: 7 days remaining. Enjoy unlimited dynamic QR generation!</span>
+<button id="bannerUpgradeBtn" type="button" class="shrink-0 font-bold text-[#23D3AC] hover:underline">Upgrade Plan →</button>
+</div>
+</div>
+
+<!-- MAIN CONTENT CONTAINER -->
+<main class="flex-1 max-w-3xl w-full mx-auto px-4 pt-5 pb-12 space-y-6">
+
+<!-- OWNER ADMIN SETTINGS PANEL (Hidden & Locked by Personal Password) -->
+<section id="adminPanel" class="hidden bg-white rounded-3xl p-5 sm:p-6 border-2 border-[#23D3AC] card-shadow">
+<div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 rounded-full">Unlocked</span>
+<h2 class="text-base font-bold text-[#0F233C]">Personal Owner Merchant & Security Settings</h2>
+</div>
+<button id="lockAdminNowBtn" type="button" class="px-3 py-1.5 text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-xl transition-colors">
+🔒 Lock Profile Now
+</button>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+<div>
+<label for="merchantUpiInput" class="block text-xs font-semibold text-slate-600 mb-1">Your Receiving UPI ID (VPA)</label>
+<input
+id="merchantUpiInput"
+type="text"
+placeholder="yourname@upi"
+class="w-full px-3.5 py-2.5 text-sm font-medium border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#23D3AC]"
+/>
+</div>
+<div>
+<label for="merchantNameInput" class="block text-xs font-semibold text-slate-600 mb-1">Business / Shop Display Name</label>
+<input
+id="merchantNameInput"
+type="text"
+placeholder="Easy Pay Merchant"
+class="w-full px-3.5 py-2.5 text-sm font-medium border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#23D3AC]"
+/>
+</div>
+</div>
+
+<div class="flex items-center justify-between p-3.5 bg-slate-50 rounded-2xl border border-slate-200/80 mb-4">
+<div>
+<div class="text-xs font-bold text-[#0F233C]">Mask UPI ID on Public Screen</div>
+<div class="text-[11px] text-slate-500">Shows ••••••@fam so customers cannot copy or tamper with your VPA.</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input id="maskUpiCheckbox" type="checkbox" checked class="sr-only peer" />
+<div class="w-11 h-6 bg-slate-300 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#23D3AC]"></div>
+</label>
+</div>
+
+<div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+<button id="downloadStandaloneBtn" type="button" class="px-4 py-2 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors">
+⬇ Download Website HTML
+</button>
+<button id="saveMerchantBtn" type="button" class="px-5 py-2.5 text-sm font-bold text-[#0F233C] bg-[#23D3AC] hover:bg-[#1ec29e] rounded-xl transition-colors">
+Save & Auto-Lock
+</button>
+</div>
+
+<div class="pt-4 border-t border-slate-100">
+<div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">Change Your Personal Owner PIN / Password</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+<input id="oldPinInput" type="password" placeholder="Current PIN" class="px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#23D3AC]" />
+<input id="newPinInput" type="password" placeholder="New PIN (min 4 chars)" class="px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#23D3AC]" />
+<button id="updatePinBtn" type="button" class="px-4 py-2 text-xs font-bold text-white bg-[#0F233C] hover:bg-slate-800 rounded-xl transition-colors">
+Update Personal PIN
+</button>
+</div>
+</div>
+</section>
+
+<!-- 1. PRIMARY ABOVE-THE-FOLD CARD: AMOUNT KEYPAD & QR GENERATOR -->
+<section class="bg-white rounded-[28px] overflow-hidden card-shadow border border-slate-200/70">
+<!-- Deep Navy Amount Display Header -->
+<div class="bg-gradient-to-br from-[#0F233C] via-[#132C4A] to-[#1A3B63] text-white p-6 pb-7 relative">
+<div class="flex items-center justify-between gap-2 mb-4">
+<div class="flex items-center gap-2">
+<span id="displayMerchantName" class="text-xs font-semibold uppercase tracking-wider text-slate-300">Easy Pay Merchant</span>
+<span class="px-2 py-0.5 text-[10px] font-bold rounded bg-white/10 text-[#23D3AC]">VERIFIED VPA</span>
+</div>
+
+<!-- Mode Pill Toggle -->
+<div class="inline-flex bg-black/25 p-1 rounded-xl border border-white/10">
+<button
+id="tabFixedMode"
+type="button"
+class="px-3 py-1 text-xs font-bold rounded-lg bg-[#23D3AC] text-[#0F233C] transition-all"
+>
+Fixed ₹
+</button>
+<button
+id="tabOpenMode"
+type="button"
+class="px-3 py-1 text-xs font-bold rounded-lg text-slate-300 hover:text-white transition-all"
+>
+Open QR
+</button>
+</div>
+</div>
+
+<!-- Amount Readout -->
+<div id="fixedAmountDisplayWrap" class="text-center py-2">
+<div class="text-[11px] uppercase tracking-widest text-slate-400 font-semibold mb-1">Enter Customer Billing Amount</div>
+<div class="flex items-center justify-center gap-1">
+<span class="text-3xl sm:text-4xl font-bold text-[#23D3AC]">₹</span>
+<span id="calcDisplay" class="font-display text-5xl sm:text-6xl font-extrabold tracking-tight text-white">0</span>
+</div>
+<div id="calcExpressionHint" class="text-xs text-slate-400 h-4 mt-1"></div>
+</div>
+
+<!-- Open QR Banner (When Open QR Mode Selected) -->
+<div id="openAmountDisplayWrap" class="hidden text-center py-4">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#23D3AC]/20 text-[#23D3AC] text-xs font-bold mb-2">
+Open Payment Mode
+</div>
+<div class="font-display text-2xl sm:text-3xl font-extrabold text-white">Customer Enters Amount</div>
+<p class="text-xs text-slate-300 mt-1">Generates a dynamic QR allowing the payer to type any amount in their UPI app.</p>
+</div>
+
+<!-- Quick Preset Chips -->
+<div id="quickChipsRow" class="flex flex-wrap items-center justify-center gap-2 mt-4">
+<button type="button" data-quick="50" class="quick-chip px-3 py-1 text-xs font-bold rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors">+₹50</button>
+<button type="button" data-quick="100" class="quick-chip px-3 py-1 text-xs font-bold rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors">+₹100</button>
+<button type="button" data-quick="200" class="quick-chip px-3 py-1 text-xs font-bold rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors">+₹200</button>
+<button type="button" data-quick="500" class="quick-chip px-3 py-1 text-xs font-bold rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors">+₹500</button>
+<button type="button" data-quick="1000" class="quick-chip px-3 py-1 text-xs font-bold rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors">+₹1,000</button>
+</div>
+</div>
+
+<!-- Calculator Keypad & Note Input Body -->
+<div class="p-5 sm:p-6">
+<!-- Note / Invoice Ref Input -->
+<div class="flex items-center gap-2 bg-slate-100 rounded-2xl px-3.5 py-2.5 mb-4 border border-slate-200/70">
+<svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+</svg>
+<input
+id="paymentNoteInput"
+type="text"
+maxlength="45"
+placeholder="Add Note / Customer Name / Bill # (Optional)"
+class="w-full bg-transparent text-sm text-[#0F233C] placeholder-slate-400 focus:outline-none"
+/>
+<button id="clearNoteBtn" type="button" class="text-xs font-semibold text-slate-400 hover:text-slate-600 hidden">Clear</button>
+</div>
+
+<!-- Calculator Grid -->
+<div id="keypadContainer" class="grid grid-cols-4 gap-2.5 mb-5">
+<button type="button" data-key="7" class="keypad-btn h-14 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 font-display text-xl font-bold text-[#0F233C]">7</button>
+<button type="button" data-key="8" class="keypad-btn h-14 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 font-display text-xl font-bold text-[#0F233C]">8</button>
+<button type="button" data-key="9" class="keypad-btn h-14 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 font-display text-xl font-bold text-[#0F233C]">9</button>
+<button type="button" data-op="backspace" class="keypad-btn h-14 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200/70 font-display text-lg font-bold text-rose-600 flex items-center justify-center" aria-label="Backspace">
+⌫
+</button>
+
+<button type="button" data-key="4" class="keypad-btn h-14 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 font-display text-xl font-bold text-[#0F233C]">4</button>
+<button type="button" data-key="5" class="keypad-btn h-14 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 font-display text-xl font-bold text-[#0F233C]">5</button>
+<button type="button" data-key="6" class="keypad-btn h-14 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 font-display text-xl font-bold text-[#0F233C]">6</button>
+<button type="button" data-op="+" class="keypad-btn h-14 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/70 font-display text-xl font-bold text-indigo-700">+</button>
+
+<button type="button" data-key="1" class="keypad-btn h-14 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 font-display text-xl font-bold text-[#0F233C]">1</button>
+<button type="button" data-key="2" class="keypad-btn h-14 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 font-display text-xl font-bold text-[#0F233C]">2</button>
+<button type="button" data-key="3" class="keypad-btn h-14 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 font-display text-xl font-bold text-[#0F233C]">3</button>
+<button type="button" data-op="-" class="keypad-btn h-14 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/70 font-display text-xl font-bold text-indigo-700">−</button>
+
+<button type="button" data-key="0" class="keypad-btn h-14 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 font-display text-xl font-bold text-[#0F233C]">0</button>
+<button type="button" data-key="." class="keypad-btn h-14 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 font-display text-xl font-bold text-[#0F233C]">.</button>
+<button type="button" data-op="clear" class="keypad-btn h-14 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200/80 font-display text-sm font-extrabold text-amber-800">AC</button>
+<button type="button" data-op="=" class="keypad-btn h-14 rounded-2xl bg-[#0F233C] hover:bg-slate-800 font-display text-xl font-bold text-[#23D3AC]">=</button>
+</div>
+
+<!-- Primary Mint-Teal Generate QR Button -->
+<button
+id="generateQrBtn"
+type="button"
+class="w-full py-4 px-6 rounded-2xl bg-[#23D3AC] hover:bg-[#1ec29e] active:scale-[0.99] text-[#0F233C] font-display font-extrabold text-base sm:text-lg mint-glow transition-all flex items-center justify-center gap-2.5"
+>
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M3 3h6v6H3V3zm12 0h6v6h-6V3zM3 15h6v6H3v-6zm12 3h3m3 0h-3m0-3v6" />
+</svg>
+<span id="generateQrBtnText">Generate QR Code</span>
+</button>
+
+<!-- Scroll Cue to Payment History -->
+<div class="mt-4 flex items-center justify-between text-xs text-slate-500 pt-3 border-t border-slate-100">
+<span>Verified Paid Total: <strong id="miniPaidTotal" class="text-[#0F233C]">₹0.00</strong></span>
+<a href="#historySection" class="font-bold text-[#0F233C] hover:text-indigo-600 flex items-center gap-1">
+<span>View Payment History</span>
+<span>↓</span>
+</a>
+</div>
+</div>
+</section>
+
+<!-- 2. BELOW-THE-FOLD VERIFIED PAID COLLECTIONS & HISTORY -->
+<section id="historySection" class="bg-white rounded-[28px] p-5 sm:p-6 card-shadow border border-slate-200/70 scroll-mt-20">
+<!-- Verified Balance Banner -->
+<div class="bg-[#0F233C] text-white rounded-2xl p-5 mb-5 flex flex-wrap items-center justify-between gap-4">
+<div>
+<div class="text-[11px] font-bold uppercase tracking-wider text-[#23D3AC] flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-[#23D3AC]"></span>
+<span>Verified Paid Collections Only</span>
+</div>
+<div id="verifiedBalanceTotal" class="font-display text-3xl sm:text-4xl font-extrabold mt-1">₹0.00</div>
+<div class="text-xs text-slate-400 mt-1">Unpaid or cancelled QRs are automatically excluded from this ledger.</div>
+</div>
+
+<div class="flex flex-col items-end gap-2">
+<div class="text-right">
+<div class="text-[11px] text-slate-400">Today's Paid</div>
+<div id="todayPaidTotal" class="font-display text-lg font-extrabold text-[#23D3AC]">₹0.00</div>
+</div>
+<button
+id="exportCsvBtn"
+type="button"
+class="px-3 py-1.5 text-xs font-bold bg-white/10 hover:bg-white/20 text-white rounded-xl transition-colors"
+>
+⬇ Export CSV
+</button>
+</div>
+</div>
+
+<!-- Search & Filter Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+<div>
+<h2 class="font-display text-lg font-extrabold text-[#0F233C]">Verified Payment History</h2>
+<p class="text-xs text-slate-500">Only payments confirmed via "Mark as Paid" appear here.</p>
+</div>
+<div class="relative sm:w-60">
+<input
+id="historySearchInput"
+type="text"
+placeholder="Search note, ref, or ₹..."
+class="w-full pl-3.5 pr-8 py-2 text-xs font-medium bg-slate-100 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#23D3AC]"
+/>
+</div>
+</div>
+
+<!-- Transaction Feed List -->
+<div id="historyList" class="divide-y divide-slate-100">
+<!-- Populated dynamically -->
+</div>
+</section>
+
+</main>
+
+<!-- PROFESSIONAL BRAND FOOTER -->
+<footer class="bg-[#0F233C] text-slate-400 py-6 px-4 border-t border-white/10">
+<div class="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-lg bg-[#23D3AC]/15 border border-[#23D3AC]/30 flex items-center justify-center">
+<span class="font-display font-extrabold text-xs text-[#23D3AC]">EP</span>
+</div>
+<div>
+<div class="text-xs font-bold text-white">Easy Pay by Ritik</div>
+<div class="text-[11px] text-slate-400">Powered by <span class="text-[#23D3AC] font-semibold">The Ritik Vision</span></div>
+</div>
+</div>
+<div class="flex items-center gap-3 text-[11px] text-slate-400">
+<button id="footerAccountBtn" type="button" class="hover:text-[#23D3AC] underline">Plan & Support</button>
+<span>•</span>
+<a href="mailto:misterritik04@gmail.com" class="hover:text-[#23D3AC]">misterritik04@gmail.com</a>
+</div>
+</div>
+</footer>
+
+<!-- ===================================================================== -->
+<!-- MODAL 1: CENTER QR PRESENTATION SCREEN WITH LIVE GREEN TICK OVERLAY -->
+<!-- ===================================================================== -->
+<div id="qrModal" class="fixed inset-0 z-50 hidden bg-[#0F233C]/95 backdrop-blur-sm flex items-center justify-center p-4">
+<div class="w-full max-w-sm bg-[#0F233C] border border-white/15 rounded-[32px] p-6 text-white shadow-2xl flex flex-col items-center text-center relative">
+<!-- Top Brand Header inside QR Card -->
+<div class="flex items-center gap-2 mb-4">
+<div class="w-6 h-6 rounded-md bg-[#23D3AC] flex items-center justify-center text-[#0F233C] font-display font-extrabold text-xs">E</div>
+<span class="font-display font-bold text-sm tracking-wide text-white">Easy Pay <span class="text-[#23D3AC]">by Ritik</span></span>
+</div>
+
+<!-- White QR Card -->
+<div class="w-full bg-white rounded-3xl p-5 text-[#0F233C] shadow-xl mb-4 relative overflow-hidden">
+<div id="qrModalMerchant" class="font-display 
+font-extrabold text-base text-[#0F233C] mb-0.5">Easy Pay Merchant</div>
+<div id="qrModalAmountLabel" class="font-display font-extrabold text-2xl text-indigo-600 mb-3">₹0.00</div>
+
+<!-- QR Container + Automatic Green Checkmark Overlay -->
+<div class="relative mx-auto w-52 h-52 p-2.5 bg-white border-2 border-slate-100 rounded-2xl flex items-center justify-center shadow-inner">
+<canvas id="qrCanvas" width="192" height="192" class="block transition-opacity duration-300"></canvas>
+
+<!-- Automatic Green Tick Overlay on Payment Confirmation -->
+<div id="qrSuccessTickOverlay" class="hidden absolute inset-0 bg-white/95 rounded-2xl flex flex-col items-center justify-center p-3 animate-pop-in">
+<div class="w-20 h-20 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-lg mb-2">
+<svg class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="3.5" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+</svg>
+</div>
+<div class="font-display font-extrabold text-base text-emerald-700">Payment Done!</div>
+<div class="text-[11px] font-semibold text-slate-600 mt-0.5">Payment Successful & Received</div>
+</div>
+</div>
+
+<!-- Green UPI Handle Pill -->
+<div class="mt-3.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#23D3AC]/20 text-[#0F233C] text-xs font-bold">
+<svg class="w-3.5 h-3.5 text-emerald-700" fill="currentColor" viewBox="0 0 20 20">
+<path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
+</svg>
+<span id="qrModalUpiPill">••••••@fam</span>
+</div>
+
+<div id="qrModalNoteText" class="text-[11px] text-slate-500 mt-2 font-medium"></div>
+</div>
+
+<p id="qrModalHelperText" class="text-xs text-slate-300 mb-4 px-2">
+Scan with any UPI app (GPay, PhonePe, Paytm, BHIM). Confirm below once payment is received.
+</p>
+
+<!-- Open QR Paid Amount Entry (Shown only for Open QR mode) -->
+<div id="openPaidInputWrap" class="hidden w-full mb-3">
+<input
+id="openPaidAmountInput"
+type="number"
+min="1"
+step="0.01"
+placeholder="Enter received ₹ amount to record"
+class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 text-sm font-bold text-center focus:outline-none focus:border-[#23D3AC]"
+/>
+</div>
+
+<!-- Confirm Paid CTA -->
+<button
+id="markAsPaidBtn"
+type="button"
+class="w-full py-3.5 px-5 rounded-2xl bg-[#23D3AC] hover:bg-[#1ec29e] text-[#0F233C] font-display font-extrabold text-sm sm:text-base mint-glow transition-all mb-2.5"
+>
+✅ Mark as Paid & Record
+</button>
+
+<!-- Close Without Recording CTA -->
+<button
+id="closeQrModalBtn"
+type="button"
+class="w-full py-2.5 px-5 rounded-2xl bg-white/10 hover:bg-white/15 text-slate-300 font-semibold text-xs transition-colors"
+>
+Close (Do Not Record)
+</button>
+</div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- MODAL 2: SUBSCRIPTION (₹299 / ₹799) + MOBILE + OTP VERIFICATION -->
+<!-- ===================================================================== -->
+<div id="planModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+<div class="w-full max-w-md bg-white rounded-3xl p-6 shadow-2xl border border-slate-200 my-auto">
+<div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+<div>
+<h3 class="font-display font-extrabold text-lg text-[#0F233C]">Easy Pay Subscription Plans</h3>
+<p class="text-xs text-slate-500">Pay via UPI, enter Mobile & OTP to activate instantly</p>
+</div>
+<button id="closePlanModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
+</div>
+
+<!-- Plan Selector Cards (₹299 Monthly / ₹799 for 3 Months) -->
+<div class="grid grid-cols-2 gap-3 mb-4">
+<button
+id="selectPlan1Btn"
+type="button"
+class="p-3.5 rounded-2xl border-2 border-[#23D3AC] bg-emerald-50/50 text-left transition-all"
+>
+<div class="text-[11px] font-bold uppercase text-emerald-700">1 Month Plan</div>
+<div class="font-display text-2xl font-extrabold text-[#0F233C] mt-0.5">₹299</div>
+<div class="text-[11px] text-slate-500 mt-1">30 Days Accurate Access</div>
+</button>
+
+<button
+id="selectPlan3Btn"
+type="button"
+class="p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 text-left transition-all relative"
+>
+<span class="absolute -top-2.5 right-2.5 px-2 
+py-0.5 text-[9px] font-extrabold uppercase bg-[#0F233C] text-[#23D3AC] rounded-full">Save ₹98</span>
+<div class="text-[11px] font-bold uppercase text-indigo-600">3 Months Plan</div>
+<div class="font-display text-2xl font-extrabold text-[#0F233C] mt-0.5">₹799</div>
+<div class="text-[11px] text-slate-500 mt-1">90 Days Accurate Access</div>
+</button>
+</div>
+
+<!-- Step 1: Payment QR for Subscription -->
+<div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 flex items-center gap-3.5 mb-4">
+<div class="p-2 bg-white rounded-xl border border-slate-200 shrink-0">
+<canvas id="subQrCanvas" width="90" height="90"></canvas>
+</div>
+<div class="min-w-0">
+<div class="text-xs font-bold text-[#0F233C]">Step 1: Pay <span id="subPayAmountText" class="text-indigo-600">₹299</span> via UPI</div>
+<p class="text-[11px] text-slate-500 mt-0.5">Scan QR with GPay, PhonePe, or Paytm to complete payment first.</p>
+<div class="mt-1 inline-block px-2 py-0.5 rounded bg-emerald-100 text-[10px] font-bold text-emerald-800">Activates from Today</div>
+</div>
+</div>
+
+<!-- Step 2: Mobile Number & Payment UTR Code -->
+<div class="space-y-3 mb-4">
+<div>
+<label for="subMobileInput" class="block text-xs font-bold text-[#0F233C] mb-1">Step 2: Enter Registered Mobile Number</label>
+<input
+id="subMobileInput"
+type="tel"
+inputmode="numeric"
+maxlength="10"
+placeholder="10-digit Mobile Number"
+class="w-full px-3.5 py-2.5 text-sm font-semibold border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#23D3AC]"
+/>
+</div>
+
+<div>
+<label for="utrInput" class="block text-xs font-bold text-[#0F233C] mb-1">Enter 12-Digit Payment UTR / Ref Code</label>
+<div class="flex gap-2">
+<input
+id="utrInput"
+type="text"
+inputmode="numeric"
+maxlength="12"
+placeholder="e.g. 432981746512"
+class="flex-1 px-3.5 py-2.5 text-sm font-mono font-bold tracking-wider border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#23D3AC]"
+/>
+<button
+id="sendSubOtpBtn"
+type="button"
+class="px-3.5 py-2.5 text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl shrink-0 transition-colors"
+>
+Get OTP
+</button>
+</div>
+</div>
+
+<!-- Step 3: OTP Box (Shown after valid Payment UTR + Mobile) -->
+<div id="subOtpSection" class="hidden p-3.5 bg-indigo-50/80 border border-indigo-200 rounded-2xl">
+<div class="flex items-center justify-between mb-1.5">
+<span class="text-xs font-bold text-indigo-950">Step 3: Enter 6-Digit Verification OTP</span>
+<span id="generatedOtpBadge" class="px-2 py-0.5 rounded bg-indigo-600 text-white font-mono text-xs font-bold tracking-widest">OTP: ------</span>
+</div>
+<p class="text-[11px] text-indigo-700 mb-2">Enter the exact 6-digit OTP shown above to confirm your payment.</p>
+<input
+id="subOtpInput"
+type="text"
+inputmode="numeric"
+maxlength="6"
+placeholder="Enter 6-digit OTP"
+class="w-full px-3.5 py-2.5 text-center text-base font-mono font-extrabold tracking-widest bg-white border border-indigo-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#23D3AC]"
+/>
+</div>
+
+<p id="utrErrorMsg" class="hidden text-xs font-semibold text-rose-600"></p>
+</div>
+
+<button
+id="verifyUtrBtn"
+type="button"
+class="w-full py-3.5 px-5 rounded-2xl bg-[#0F233C] hover:bg-slate-800 text-[#23D3AC] font-display font-extrabold text-sm transition-colors"
+>
+Verify OTP & Activate Plan
+</button>
+</div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- MODAL 3: USER HOME ACCOUNT DASHBOARD (PLAN HISTORY, SUPPORT & T&C) -->
+<!-- ===================================================================== -->
+<div id="accountModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+<div class="w-full max-w-lg bg-white rounded-3xl p-6 shadow-2xl border border-slate-200 my-auto max-h-[90vh] overflow-y-auto">
+<div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+<div>
+<h3 class="font-display font-extrabold text-lg text-[#0F233C]">My Account & Subscription Home</h3>
+<p class="text-xs text-slate-500">Check remaining days, purchased plans, support & policies</p>
+</div>
+<button id="closeAccountModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
+</div>
+
+<!-- Active Plan Status Card -->
+<div class="bg-gradient-to-r from-[#0F233C] to-[#1A3B63] text-white rounded-2xl p-4 mb-5 flex items-center justify-between gap-3">
+<div>
+<div class="text-[11px] uppercase tracking-wider text-[#23D3AC] font-bold">Current Plan Status</div>
+<div id="accPlanName" class="font-display text-lg font-extrabold mt-0.5">7-Day Free Trial</div>
+<div id="accExpiryDate" class="text-xs text-slate-300 mt-0.5">Valid until: --</div>
+</div>
+<div class="text-right">
+<div id="accDaysRemaining" class="font-display text-3xl font-extrabold text-[#23D3AC]">7</div>
+<div class="text-[10px] uppercase tracking-wider text-slate-300">Days Left</div>
+</div>
+</div>
+
+<!-- Purchased Plans History -->
+<div class="mb-5">
+<div class="flex items-center justify-between mb-2">
+<h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">My Purchased Plans History</h4>
+<button id="accRenewNowBtn" type="button" class="text-xs font-bold text-indigo-600 hover:underline">+ Buy / Renew Plan</button>
+</div>
+<div id="planHistoryList" class="border border-slate-200 rounded-2xl divide-y divide-slate-100 max-h-40 overflow-y-auto">
+<!-- Populated dynamically -->
+</div>
+</div>
+
+<!-- Customer Support Card -->
+<div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 mb-4">
+<div class="text-xs font-bold text-emerald-950 mb-1">24/7 Customer & Billing Support</div>
+<p class="text-xs text-emerald-800 mb-2">Need help with plan activation, UTR verification, or custom setup? Contact Ritik directly:</p>
+<a href="mailto:misterritik04@gmail.com" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition-colors">
+✉ misterritik04@gmail.com
+</a>
+</div>
+
+<!-- Terms & Conditions -->
+<div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+<div class="text-xs font-bold text-[#0F233C] mb-1.5">Terms & Conditions</div>
+<ul class="text-[11px] text-slate-600 space-y-1 list-disc pl-4">
+<li>New users receive a 7-day free trial from first launch. After 7 days, an active subscription (₹299/30 days or ₹799/90 days) is required to generate dynamic QR codes.</li>
+<li>Subscription validity starts immediately on the day of OTP-verified payment activation.</li>
+<li>Easy Pay is a billing & QR generation interface; payments settle directly into the merchant's configured UPI VPA.</li>
+<li>Each merchant must set and safeguard their personal Owner PIN to prevent unauthorized UPI ID changes.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- MODAL 4: PERSONAL OWNER PASSWORD SETUP / UNLOCK PROMPT -->
+<!-- ===================================================================== -->
+<div id="unlockModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
+<div class="w-full max-w-xs bg-white rounded-3xl p-6 shadow-2xl border border-slate-200 text-center">
+<div class="w-12 h-12 rounded-2xl bg-[#0F233C] text-[#23D3AC] mx-auto flex items-center justify-center mb-3">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+</svg>
+</div>
+<h3 id="unlockModalTitle" class="font-display font-extrabold text-base text-[#0F233C]">Owner Profile Locked</h3>
+<p id="unlockModalDesc" class="text-xs text-slate-500 mt-1 mb-4">Enter your personal Owner PIN to edit UPI ID & settings.</p>
+
+<input
+id="unlockPinInput"
+type="password"
+placeholder="Enter Personal PIN"
+class="w-full px-4 py-2.5 text-center text-base font-bold tracking-widest border border-slate-300 rounded-xl mb-2 focus:outline-none focus:ring-2 focus:ring-[#23D3AC]"
+/>
+<p id="unlockErrorMsg" class="hidden text-xs font-semibold text-rose-600 mb-2">Incorrect PIN. Please try again.</p>
+
+<div class="flex gap-2 mt-3">
+<button id="cancelUnlockBtn" type="button" class="flex-1 py-2.5 text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl">Cancel</button>
+<button id="confirmUnlockBtn" type="button" class="flex-1 py-2.5 text-xs font-bold text-[#0F233C] bg-[#23D3AC] hover:bg-[#1ec29e] rounded-xl">Unlock</button>
+</div>
+</div>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div id="toastBanner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl bg-[#0F233C] text-white text-xs font-semibold shadow-xl border border-white/15"></div>
+
+<!-- APPLICATION SCRIPT -->
+<script>
+(function () {
+const STORAGE_KEY = 'easypay_ritik_v2';
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+// Default Persistent State (7-Day Free Trial from First Open + Personal PIN Support)
+const defaultState = {
+upiId: 'Misterritik@fam',
+merchantName: 'Easy Pay Merchant',
+maskUpi: true,
+adminPin: null, // User creates their own personal PIN on first access
+voiceEnabled: true,
+trialStartedAt: Date.now(),
+planExpiry: Date.now() + 7 * DAY_MS, // Accurate 7-Day Free Trial
+currentPlanLabel: '7-Day Free Trial',
+planHistory: [
+{
+planName: '7-Day Free Trial',
+amount: 0,
+days: 7,
+activatedAt: Date.now(),
+expiresAt: Date.now() + 7 * DAY_MS,
+ref: 'TRIAL-FREE'
+}
+ ],
+usedUtrs: [],
+paidHistory: []
+};
+
+let state = loadState();
+let isAdminUnlocked = false;
+let qrMode = 'fixed'; // 'fixed' | 'open'
+let calcString = '0';
+let activeQrAmount = 0;
+let activeQrNote = '';
+let selectedPlanMonths = 1; // 1 => ₹299 (30d), 3 => ₹799 (90d)
+let currentGeneratedOtp = null;
+
+function loadState() {
+try {
+const raw = localStorage.getItem(STORAGE_KEY);
+if (!raw) {
+const fresh = {
+...defaultState,
+trialStartedAt: Date.now(),
+planExpiry: Date.now() + 7 * DAY_MS,
+planHistory: [
+{
+planName: '7-Day Free Trial',
+amount: 0,
+days: 7,
+activatedAt: Date.now(),
+expiresAt: Date.now() + 7 * DAY_MS,
+ref: 'TRIAL-FREE'
+}
+ ]
+};
+localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+return fresh;
+}
+return { ...defaultState, ...JSON.parse(raw) };
+} catch (e) {
+return { ...defaultState };
+}
+}
+
+function saveState() {
+localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+// Utility: Mask UPI ID
+function getDisplayUpi() {
+if (!state.maskUpi) return state.upiId;
+const parts = state.upiId.split('@');
+if (parts.length !== 2) return '••••••';
+return '••••••@' + parts[1];
+}
+
+// Utility: Toast Notification
+let toastTimer = null;
+function showToast(msg) {
+const el = document.getElementById('toastBanner');
+el.textContent = msg;
+el.classList.remove('hidden');
+clearTimeout(toastTimer);
+toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+}
+
+// Utility: English Voice Confirmation
+function speakEnglish(text) {
+if (!state.voiceEnabled || !('speechSynthesis' in window)) return;
+window.speechSynthesis.cancel();
+const utter = new SpeechSynthesisUtterance(text);
+utter.lang = 'en-IN';
+utter.rate = 1.02;
+window.speechSynthesis.speak(utter);
+}
+
+// Safe Arithmetic Evaluator for Keypad
+function evaluateExpression(expr) {
+const sanitized = expr.replace(/[^0-9+-.]/g, '');
+if (!sanitized) return 0;
+const tokens = sanitized.match(/(\d+.?\d*|.\d+|[+-])/g);
+if (!tokens) return 0;
+let total = parseFloat(tokens[0]) || 0;
+for (let i = 1; i < tokens.length; i += 2) {
+const op = tokens[i];
+const nextVal = parseFloat(tokens[i + 1]);
+if (isNaN(nextVal)) break;
+if (op === '+') total += nextVal;
+if (op === '-') total -= nextVal;
+}
+return Math.max(0, Math.round(total * 100) / 100);
+}
+
+function updateCalcUI() {
+const display = document.getElementById('calcDisplay');
+const hint = document.getElementById('calcExpressionHint');
+const hasOp = /[+-]/.test(calcString.slice(1));
+display.textContent = calcString;
+if (hasOp) {
+const preview = evaluateExpression(calcString);
+hint.textContent = '= ₹' + preview.toLocaleString('en-IN');
+} else {
+hint.textContent = '';
+}
+}
+
+// Render Merchant Identity, Trial/Plan Days & Stats
+function renderHeaderAndStats() {
+const maskedUpi = getDisplayUpi();
+document.getElementById('navUpiMask').textContent = maskedUpi;
+document.getElementById('displayMerchantName').textContent = state.merchantName;
+document.getElementById('voiceIcon').textContent = state.voiceEnabled ? '🔊' : '🔇';
+
+// Accurate Remaining Days Calculation
+const msLeft = state.planExpiry - Date.now();
+const daysLeft = Math.max(0, Math.ceil(msLeft / DAY_MS));
+const badge = document.getElementById('navPlanBadge');
+const banner = document.getElementById('trialStatusBanner');
+const bannerText = document.getElementById('trialBannerText');
+const genBtnText = document.getElementById('generateQrBtnText');
+
+if (daysLeft > 0) {
+const isTrial = state.currentPlanLabel === '7-Day Free Trial';
+badge.textContent = isTrial ? ${daysLeft}d Trial: ``${daysLeft}d Left;
+badge.className = 'text-emerald-300 font-medium';
+banner.className = 'bg-indigo-950 text-indigo-100 text-xs py-2 px-4 border-b border-white/10';
+bannerText.textContent = isTrial
+? 🎁 Free Trial: ${daysLeft} day(s) remaining. Renew anytime at ₹299/mo or ₹799/3mo.:✅ ${state.currentPlanLabel} Active: ${daysLeft} day(s) remaining.`;
+genBtnText.textContent = 'Generate QR Code';
+} else {
+badge.textContent = 'Expired';
+badge.className = 'text-rose-400 font-bold';
+banner.className = 'bg-rose-900 text-white text-xs py-2.5 px-4 border-b border-rose-700';
+bannerText.textContent = '⚠️ Your Free Trial / Plan has expired! Subscribe (₹299/mo or ₹799/3mo) to generate QR codes.';
+genBtnText.textContent = 'Renew Subscription to Generate QR';
+}
+
+// Verified Paid Totals
+const totalPaid = state.paidHistory.reduce((sum, item) => sum + item.amount, 0);
+const todayStr = new Date().toDateString();
+const todayPaid = state.paidHistory
+.filter(item => new Date(item.timestamp).toDateString() === todayStr)
+.reduce((sum, item) => sum + item.amount, 0);
+
+document.getElementById('navPaidCount').textContent = state.paidHistory.length;
+document.getElementById('miniPaidTotal').textContent = '₹' + totalPaid.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+document.getElementById('verifiedBalanceTotal').textContent = '₹' + totalPaid.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+document.getElementById('todayPaidTotal').textContent = '₹' + todayPaid.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+// Render Verified Payment History Feed
+function renderHistory() {
+const listEl = document.getElementById('historyList');
+const query = document.getElementById('historySearchInput').value.trim().toLowerCase();
+
+const filtered = state.paidHistory.filter(tx => {
+if (!query) return true;
+return (
+tx.note.toLowerCase().includes(query) ||
+tx.refId.toLowerCase().includes(query) ||
+String(tx.amount).includes(query)
+);
+});
+
+if (filtered.length === 0) {
+listEl.innerHTML = &lt;div class="py-10 text-center"&gt; &lt;div class="text-sm font-bold text-slate-400"&gt;No verified payments recorded yet&lt;/div&gt; &lt;p class="text-xs text-slate-400 mt-1"&gt;Generate a QR above and confirm payment once received.&lt;/p&gt; &lt;/div&gt;;
+return;
+}
+
+listEl.innerHTML = filtered
+.map(tx => {
+const d = new Date(tx.timestamp);
+const timeLabel = d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' }) + ' • ' + d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+const initials = (tx.note || 'UP').slice(0, 2).toUpperCase();
+return &lt;div class="py-3.5 flex items-center justify-between gap-3"&gt; &lt;div class="flex items-center gap-3 min-w-0"&gt; &lt;div class="w-10 h-10 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-display font-extrabold text-xs flex items-center justify-center shrink-0"&gt;${initials}
+</div>
+<div class="min-w-0">
+<div class="text-sm font-bold text-[#0F233C] truncate"> {timeLabel}</span>
+<span>•</span>
+<span class="font-mono text-slate-500"> {tx.amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+<div class="text-[10px] font-bold uppercase text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded inline-block">Verified Paid</div>
+</div>
+</div>
+`;
+})
+.join('');
+}
+
+function escapeHtml(str) {
+return str.replace(/[&<>"']/g, m => ({ '&': '&', '<': '<', '>': '>', '"': '"', "'": ''' }[m]));
+}
+
+// Keypad Events
+document.getElementById('keypadContainer').addEventListener('click', e => {
+const btn = e.target.closest('button');
+if (!btn) return;
+const key = btn.dataset.key;
+const op = btn.dataset.op;
+
+if (key !== undefined) {
+if (calcString === '0' && key !== '.') {
+calcString = key;
+} else {
+const lastNum = calcString.split(/[+-]/).pop();
+if (key === '.' && lastNum.includes('.')) return;
+if (calcString.length < 14) calcString += key;
+}
+updateCalcUI();
+} else if (op) {
+if (op === 'clear') {
+calcString = '0';
+} else if (op === 'backspace') {
+calcString = calcString.length > 1 ? calcString.slice(0, -1) : '0';
+} else if (op === '+' || op === '-') {
+const lastChar = calcString.slice(-1);
+if (lastChar === '+' || lastChar === '-') {
+calcString = calcString.slice(0, -1) + op;
+} else {
+calcString += op;
+}
+} else if (op === '=') {
+calcString = String(evaluateExpression(calcString));
+}
+updateCalcUI();
+}
+});
+
+// Quick Additive Chips
+document.querySelectorAll('.quick-chip').forEach(chip => {
+chip.addEventListener('click', () => {
+const addVal = parseFloat(chip.dataset.quick) || 0;
+const current = evaluateExpression(calcString);
+calcString = String(Math.round((current + addVal) * 100) / 100);
+updateCalcUI();
+});
+});
+
+// Mode Toggle (Fixed ₹ vs Open QR)
+const tabFixed = document.getElementById('tabFixedMode');
+const tabOpen = document.getElementById('tabOpenMode');
+tabFixed.addEventListener('click', () => {
+qrMode = 'fixed';
+tabFixed.className = 'px-3 py-1 text-xs font-bold rounded-lg bg-[#23D3AC] text-[#0F233C] transition-all';
+tabOpen.className = 'px-3 py-1 text-xs font-bold rounded-lg text-slate-300 hover:text-white transition-all';
+document.getElementById('fixedAmountDisplayWrap').classList.remove('hidden');
+document.getElementById('quickChipsRow').classList.remove('hidden');
+document.getElementById('keypadContainer').classList.remove('hidden');
+document.getElementById('openAmountDisplayWrap').classList.add('hidden');
+});
+
+tabOpen.addEventListener('click', () => {
+qrMode = 'open';
+tabOpen.className = 'px-3 py-1 text-xs font-bold rounded-lg bg-[#23D3AC] text-[#0F233C] transition-all';
+tabFixed.className = 'px-3 py-1 text-xs font-bold rounded-lg text-slate-300 hover:text-white transition-all';
+document.getElementById('fixedAmountDisplayWrap').classList.add('hidden');
+document.getElementById('quickChipsRow').classList.add('hidden');
+document.getElementById('keypadContainer').classList.add('hidden');
+document.getElementById('openAmountDisplayWrap').classList.remove('hidden');
+});
+
+// Note Input Clear Button
+const noteInput = document.getElementById('paymentNoteInput');
+const clearNoteBtn = document.getElementById('clearNoteBtn');
+noteInput.addEventListener('input', () => {
+clearNoteBtn.classList.toggle('hidden', !noteInput.value);
+});
+clearNoteBtn.addEventListener('click', () => {
+noteInput.value = '';
+clearNoteBtn.classList.add('hidden');
+});
+
+// Generate Dynamic UPI QR Code (Checks 7-Day Trial / Subscription Expiry)
+document.getElementById('generateQrBtn').addEventListener('click', () => {
+if (state.planExpiry <= Date.now()) {
+showToast('Trial/Plan expired! Please subscribe (₹299/mo or ₹799/3mo) to continue.');
+openSubscriptionModal();
+return;
+}
+
+const note = noteInput.value.trim();
+let amount = 0;
+
+if (qrMode === 'fixed') {
+amount = evaluateExpression(calcString);
+if (amount <= 0) {
+showToast('Please enter an amount greater than ₹0.');
+return;
+}
+calcString = String(amount);
+updateCalcUI();
+}
+
+activeQrAmount = amount;
+activeQrNote = note;
+
+// Reset Tick Overlay
+document.getElementById('qrSuccessTickOverlay').classList.add('hidden');
+document.getElementById('markAsPaidBtn').disabled = false;
+document.getElementById('markAsPaidBtn').classList.remove('opacity-60');
+
+// Build Standard NPCI UPI Deep Link
+const params = new URLSearchParams({
+pa: state.upiId,
+pn: state.merchantName,
+cu: 'INR'
+});
+if (qrMode === 'fixed' && amount > 0) {
+params.set('am', amount.toFixed(2));
+}
+if (note) {
+params.set('tn', note);
+}
+const upiUri = 'upi://pay?' + params.toString();
+
+// Render QR on Canvas
+new QRious({
+element: document.getElementById('qrCanvas'),
+value: upiUri,
+size: 192,
+level: 'M',
+foreground: '#0F233C',
+background: '#FFFFFF'
+});
+
+// Populate Modal UI
+document.getElementById('qrModalMerchant').textContent = state.merchantName;
+document.getElementById('qrModalUpiPill').textContent = getDisplayUpi();
+document.getElementById('qrModalNoteText').textContent = note ? 'Note: ' + note : '';
+
+if (qrMode === 'fixed') {
+document.getElementById('qrModalAmountLabel').textContent = '₹' + amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+document.getElementById('openPaidInputWrap').classList.add('hidden');
+} else {
+document.getElementById('qrModalAmountLabel').textContent = 'Any Amount (Open QR)';
+document.getElementById('openPaidAmountInput').value = '';
+document.getElementById('openPaidInputWrap').classList.remove('hidden');
+}
+
+document.getElementById('qrModal').classList.remove('hidden');
+});
+
+// Mark as Paid -> Show Automatic Tick Over QR + Voice Announcement + Record
+document.getElementById('markAsPaidBtn').addEventListener('click', () => {
+let finalPaidAmount = activeQrAmount;
+if (qrMode === 'open') {
+finalPaidAmount = parseFloat(document.getElementById('openPaidAmountInput').value);
+if (isNaN(finalPaidAmount) || finalPaidAmount <= 0) {
+showToast('Enter the received ₹ amount before confirming.');
+return;
+}
+}
+
+const btn = document.getElementById('markAsPaidBtn');
+btn.disabled = true;
+btn.classList.add('opacity-60');
+
+// 1. Show Green Checkmark Overlay directly over the QR code
+document.getElementById('qrSuccessTickOverlay').classList.remove('hidden');
+
+// 2. Speak exact confirmation message
+speakEnglish('Payment done. Payment successful. Payment of ' + finalPaidAmount + ' rupees has been received.');
+
+// 3. Record into Verified Paid History
+const refId = 'TXN' + Math.floor(100000 + Math.random() * 900000);
+state.paidHistory.unshift({
+id: Date.now(),
+refId,
+amount: Math.round(finalPaidAmount * 100) / 100,
+note: activeQrNote || (qrMode === 'open' ? 'Open QR Payment' : 'UPI Payment'),
+timestamp: Date.now()
+});
+
+saveState();
+renderHeaderAndStats();
+renderHistory();
+showToast('✅ Payment Done! ₹' + finalPaidAmount.toLocaleString('en-IN') + ' received.');
+
+// 4. Auto-close modal after displaying green tick for 1.8 seconds
+setTimeout(() => {
+calcString = '0';
+updateCalcUI();
+noteInput.value = '';
+clearNoteBtn.classList.add('hidden');
+document.getElementById('qrModal').classList.add('hidden');
+}, 1800);
+});
+
+document.getElementById('closeQrModalBtn').addEventListener('click', () => {
+document.getElementById('qrModal').classList.add('hidden');
+});
+
+// Voice Toggle
+document.getElementById('voiceToggleBtn').addEventListener('click', () => {
+state.voiceEnabled = !state.voiceEnabled;
+saveState();
+renderHeaderAndStats();
+showToast(state.voiceEnabled ? 'Voice confirmation ON' : 'Voice confirmation OFF');
+});
+
+// History Search & CSV Export
+document.getElementById('historySearchInput').addEventListener('input', renderHistory);
+
+document.getElementById('exportCsvBtn').addEventListener('click', () => {
+if (state.paidHistory.length === 0) {
+showToast('No verified payments to export.');
+return;
+}
+const rows = [['Ref ID', 'Date & Time', 'Note', 'Amount (INR)', 'Status']];
+state.paidHistory.forEach(tx => {
+rows.push([tx.refId, new Date(tx.timestamp).toLocaleString('en-IN'), '"' + tx.note.replace(/"/g, '""') + '"', tx.amount.toFixed(2), 'VERIFIED PAID']);
+});
+const csvContent = 'data:text/csv;charset=utf-8,' + rows.map(r => r.join(',')).join('\n');
+const link = document.createElement('a');
+link.href = encodeURI(csvContent);
+link.download = 'EasyPay_Verified_History_' + new Date().toISOString().slice(0, 10) + '.csv';
+link.click();
+});
+
+// ===================================================================
+// PERSONAL OWNER ADMIN LOCK / FIRST-TIME PIN CREATION LOGIC
+// ===================================================================
+function openAdminPanelUI() {
+isAdminUnlocked = true;
+document.getElementById('unlockModal').classList.add('hidden');
+document.getElementById('merchantUpiInput').value = state.upiId;
+document.getElementById('merchantNameInput').value = state.merchantName;
+document.getElementById('maskUpiCheckbox').checked = state.maskUpi;
+document.getElementById('adminPanel').classList.remove('hidden');
+}
+
+document.getElementById('adminLockBtn').addEventListener('click', () => {
+if (isAdminUnlocked) {
+document.getElementById('adminPanel').classList.toggle('hidden');
+return;
+}
+document.getElementById('unlockPinInput').value = '';
+document.getElementById('unlockErrorMsg').classList.add('hidden');
+
+if (!state.adminPin) {
+document.getElementById('unlockModalTitle').textContent = 'Create Your Personal Owner PIN';
+document.getElementById('unlockModalDesc').textContent = 'Set a personal 4+ digit PIN so only you can edit your UPI ID.';
+document.getElementById('confirmUnlockBtn').textContent = 'Set PIN & Open';
+} else {
+document.getElementById('unlockModalTitle').textContent = 'Owner Profile Locked';
+document.getElementById('unlockModalDesc').textContent = 'Enter your personal Owner PIN to manage your UPI settings.';
+document.getElementById('confirmUnlockBtn').textContent = 'Unlock';
+}
+
+document.getElementById('unlockModal').classList.remove('hidden');
+setTimeout(() => document.getElementById('unlockPinInput').focus(), 50);
+});
+
+document.getElementById('cancelUnlockBtn').addEventListener('click', () => {
+document.getElementById('unlockModal').classList.add('hidden');
+});
+
+document.getElementById('confirmUnlockBtn').addEventListener('click', () => {
+const entered = document.getElementById('unlockPinInput').value.trim();
+if (!state.adminPin) {
+if (entered.length < 4) {
+document.getElementById('unlockErrorMsg').textContent = 'Please enter at least 4 digits/characters.';
+document.getElementById('unlockErrorMsg').classList.remove('hidden');
+return;
+}
+state.adminPin = entered;
+saveState();
+openAdminPanelUI();
+showToast('Personal Owner PIN created & unlocked!');
+return;
+}
+
+if (entered === state.adminPin) {
+openAdminPanelUI();
+showToast('Personal Owner profile unlocked.');
+} else {
+document.getElementById('unlockErrorMsg').textContent = 'Incorrect PIN. Please try again.';
+document.getElementById('unlockErrorMsg').classList.remove('hidden');
+}
+});
+
+document.getElementById('saveMerchantBtn').addEventListener('click', () => {
+const newUpi = document.getElementById('merchantUpiInput').value.trim();
+const newName = document.getElementById('merchantNameInput').value.trim();
+if (!newUpi || !newUpi.includes('@')) {
+showToast('Enter a valid UPI ID containing @');
+return;
+}
+state.upiId = newUpi;
+state.merchantName = newName || 'Easy Pay Merchant';
+state.maskUpi = document.getElementById('maskUpiCheckbox').checked;
+saveState();
+renderHeaderAndStats();
+
+isAdminUnlocked = false;
+document.getElementById('adminPanel').classList.add('hidden');
+showToast('Settings saved & profile auto-locked!');
+});
+
+document.getElementById('lockAdminNowBtn').addEventListener('click', () => {
+isAdminUnlocked = false;
+document.getElementById('adminPanel').classList.add('hidden');
+showToast('Owner profile locked.');
+});
+
+document.getElementById('updatePinBtn').addEventListener('click', () => {
+const oldPin = document.getElementById('oldPinInput').value.trim();
+const newPin = document.getElementById('newPinInput').value.trim();
+if (oldPin !== state.adminPin) {
+showToast('Current PIN is incorrect.');
+return;
+}
+if (newPin.length < 4) {
+showToast('New PIN must be at least 4 characters.');
+return;
+}
+state.adminPin = newPin;
+saveState();
+document.getElementById('oldPinInput').value = '';
+document.getElementById('newPinInput').value = '';
+showToast('Personal Owner PIN updated!');
+});
+
+// Download Standalone Website HTML
+document.getElementById('downloadStandaloneBtn').addEventListener('click', () => {
+const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+const blob = new Blob([htmlContent], { type: 'text/html' });
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = 'index.html';
+a.click();
+URL.revokeObjectURL(url);
+});
+
+// ===================================================================
+// SUBSCRIPTION GATEWAY (₹299 / 30 DAYS & ₹799 / 90 DAYS + MOBILE + OTP)
+// ===================================================================
+function renderSubscriptionQr() {
+const amount = selectedPlanMonths === 1 ? 299 : 799;
+document.getElementById('subPayAmountText').textContent = '₹' + amount;
+const subUri = upi://pay?pa=${encodeURIComponent(state.upiId)}&pn=${encodeURIComponent('Easy Pay Subscription')}&am=${amount}.00&cu=INR&tn=${encodeURIComponent(selectedPlanMonths === 1 ? '1 Month Plan 299' : '3 Months Plan 799')};
+new QRious({
+element: document.getElementById('subQrCanvas'),
+value: subUri,
+size: 90,
+level: 'M',
+foreground: '#0F233C',
+background: '#FFFFFF'
+});
+}
+
+function openSubscriptionModal() {
+document.getElementById('subMobileInput').value = '';
+document.getElementById('utrInput').value = '';
+document.getElementById('subOtpInput').value = '';
+document.getElementById('subOtpSection').classList.add('hidden');
+document.getElementById('utrErrorMsg').classList.add('hidden');
+currentGeneratedOtp = null;
+renderSubscriptionQr();
+document.getElementById('planModal').classList.remove('hidden');
+}
+
+document.getElementById('openPlansBtn').addEventListener('click', openSubscriptionModal);
+document.getElementById('bannerUpgradeBtn').addEventListener('click', openSubscriptionModal);
+document.getElementById('closePlanModalBtn').addEventListener('click', () => {
+document.getElementById('planModal').classList.add('hidden');
+});
+
+document.getElementById('selectPlan1Btn').addEventListener('click', () => {
+selectedPlanMonths = 1;
+document.getElementById('selectPlan1Btn').className = 'p-3.5 rounded-2xl border-2 border-[#23D3AC] bg-emerald-50/50 text-left transition-all';
+document.getElementById('selectPlan3Btn').className = 'p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 text-left transition-all relative';
+renderSubscriptionQr();
+});
+
+document.getElementById('selectPlan3Btn').addEventListener('click', () => {
+selectedPlanMonths = 3;
+document.getElementById('selectPlan3Btn').className = 'p-3.5 rounded-2xl border-2 border-[#23D3AC] bg-emerald-50/50 text-left transition-all relative';
+document.getElementById('selectPlan1Btn').className = 'p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 text-left transition-all';
+renderSubscriptionQr();
+});
+
+// Anti-Fake 12-Digit UTR Validation
+function isValidUtr(utr) {
+if (!/^\d{12}latex
+/.test(utr)) return 'Payment UTR must be an exact 12-digit numeric code.'; if (/^(\d)\1{11}
+
+/.test(utr)) return 'Invalid UTR: Repeated single digits are not allowed.';
+if (['123456789012', '012345678901', '987654321098', '111222333444'].includes(utr)) {
+return 'Invalid UTR: Dummy sequential codes are blocked.';
+}
+const uniqueDigits = new Set(utr.split('')).size;
+if (uniqueDigits < 4) return 'Invalid UTR: Please enter your genuine 12-digit UPI UTR.';
+if (state.usedUtrs.includes(utr)) return 'This payment UTR code has already been used.';
+return null;
+}
+// Step 2 -> Generate 6-Digit OTP after validating Mobile + Payment UTR
+document.getElementById('sendSubOtpBtn').addEventListener('click', () => {
+const mobile = document.getElementById('subMobileInput').value.trim();
+const utr = document.getElementById('utrInput').value.trim();
+const errEl = document.getElementById('utrErrorMsg');
+
+if (!/^[6-9]\d{9}$`/.test(mobile)) {
+errEl.textContent = 'Please enter a valid 10-digit Indian mobile number.';
+errEl.classList.remove('hidden');
+return;
+}
+
+const utrErr = isValidUtr(utr);
+if (utrErr) {
+errEl.textContent = utrErr;
+errEl.classList.remove('hidden');
+return;
+}
+
+errEl.classList.add('hidden');
+currentGeneratedOtp = String(Math.floor(100000 + Math.random() * 900000));
+document.getElementById('generatedOtpBadge').textContent = 'OTP: ' + currentGeneratedOtp;
+document.getElementById('subOtpSection').classList.remove('hidden');
+document.getElementById('subOtpInput').value = '';
+document.getElementById('subOtpInput').focus();
+showToast('OTP sent for Mobile +91-' + mobile);
+});
+
+// Step 3 -> Verify Exact OTP & Activate Accurate 30 or 90 Days from Today
+document.getElementById('verifyUtrBtn').addEventListener('click', () => {
+const mobile = document.getElementById('subMobileInput').value.trim();
+const utr = document.getElementById('utrInput').value.trim();
+const enteredOtp = document.getElementById('subOtpInput').value.trim();
+const errEl = document.getElementById('utrErrorMsg');
+
+if (!/^[6-9]\d{9}`$/.test(mobile)) {
+errEl.textContent = 'Please enter a valid 10-digit mobile number.';
+errEl.classList.remove('hidden');
+return;
+}
+const utrErr = isValidUtr(utr);
+if (utrErr) {
+errEl.textContent = utrErr;
+errEl.classList.remove('hidden');
+return;
+}
+if (!currentGeneratedOtp) {
+errEl.textContent = 'Please click "Get OTP" first after entering your mobile & UTR.';
+errEl.classList.remove('hidden');
+return;
+}
+if (enteredOtp !== currentGeneratedOtp) {
+errEl.textContent = 'Incorrect OTP! Please enter the exact 6-digit OTP shown.';
+errEl.classList.remove('hidden');
+return;
+}
+
+errEl.classList.add('hidden');
+state.usedUtrs.push(utr);
+
+const now = Date.now();
+const daysToAdd = selectedPlanMonths === 1 ? 30 : 90;
+const planPrice = selectedPlanMonths === 1 ? 299 : 799;
+const planTitle = selectedPlanMonths === 1 ? '1 Month Pro Plan (₹299)' : '3 Months Pro Plan (₹799)';
+
+// Starts accurately from today (or extends if active)
+const baseStart = state.planExpiry > now ? state.planExpiry : now;
+state.planExpiry = baseStart + daysToAdd * DAY_MS;
+state.currentPlanLabel = planTitle;
+
+state.planHistory.unshift({
+planName: planTitle,
+amount: planPrice,
+days: daysToAdd,
+mobile: mobile,
+activatedAt: now,
+expiresAt: state.planExpiry,
+ref: 'UTR-' + utr.slice(-6)
+});
+
+saveState();
+renderHeaderAndStats();
+document.getElementById('planModal').classList.add('hidden');
+showToast(🎉 OTP Verified! ${planTitle} activated (${daysToAdd} days added).);
+speakEnglish('Subscription activated. ' + daysToAdd + ' days added to your Easy Pay account.');
+});
+
+// ===================================================================
+// MODAL 3: USER HOME ACCOUNT DASHBOARD (REMAINING DAYS & PLAN HISTORY)
+// ===================================================================
+function openAccountModal() {
+const msLeft = state.planExpiry - Date.now();
+const daysLeft = Math.max(0, Math.ceil(msLeft / DAY_MS));
+const expDateStr = new Date(state.planExpiry).toLocaleDateString('en-IN', {
+day: '2-digit',
+month: 'short',
+year: 'numeric'
+});
+
+document.getElementById('accPlanName').textContent = daysLeft > 0 ? state.currentPlanLabel : 'Plan Expired';
+document.getElementById('accExpiryDate').textContent = daysLeft > 0 ? 'Valid until: ' + expDateStr : 'Expired on: ' + expDateStr;
+document.getElementById('accDaysRemaining').textContent = daysLeft;
+
+const listEl = document.getElementById('planHistoryList');
+if (!state.planHistory || state.planHistory.length === 0) {
+listEl.innerHTML = <div class="p-4 text-xs text-slate-400 text-center"&gt;No plans purchased yet.&lt;/div>;
+} else {
+listEl.innerHTML = state.planHistory
+.map(p => {
+const dt = new Date(p.activatedAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+return &lt;div class="p-3 flex items-center justify-between gap-2 text-xs"&gt; &lt;div&gt; &lt;div class="font-bold text-[#0F233C]"&gt;${escapeHtml(p.planName)}</div>
+<div class="text-[11px] text-slate-400">Activated: ${dt} • ${p.days} Days • ${escapeHtml(p.ref)}&lt;/div&gt; &lt;/div&gt; &lt;div class="font-display font-extrabold text-emerald-700"&gt; ${p.amount === 0 ? 'FREE' : '₹' + p.amount} &lt;/div&gt; &lt;/div&gt;;
+})
+.join('');
+}
+
+document.getElementById('accountModal').classList.remove('hidden');
+}
+
+document.getElementById('openAccountBtn').addEventListener('click', openAccountModal);
+document.getElementById('footerAccountBtn').addEventListener('click', openAccountModal);
+document.getElementById('closeAccountModalBtn').addEventListener('click', () => {
+document.getElementById('accountModal').classList.add('hidden');
+});
+document.getElementById('accRenewNowBtn').addEventListener('click', () => {
+document.getElementById('accountModal').classList.add('hidden');
+openSubscriptionModal();
+});
+
+// Initial Boot
+updateCalcUI();
+renderHeaderAndStats();
+renderHistory();
+})();
+</script>
 </body>
 </html>
+
